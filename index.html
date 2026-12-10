@@ -123,7 +123,7 @@ h1{font-size:clamp(3.4rem,8.4vw,6rem)}
 .proj p{margin:10px 0 14px;font-size:.93rem;color:var(--mist)}
 .proj small{display:block;margin-bottom:12px;color:var(--blue)}
 .proj a{margin-right:18px;font-weight:600;font-size:.9rem}
-.work.is-3d{height:420vh}
+.work.is-3d{height:300vh}
 .is-3d .stage{position:sticky;top:0;height:100svh;overflow:hidden}
 .is-3d .deck{display:block;position:relative;flex:1;perspective:1400px}
 .is-3d .proj{position:absolute;left:50%;top:0;width:min(520px,44vw,calc((100svh - 200px)*.98));margin-left:calc(min(520px,44vw,calc((100svh - 200px)*.98))/-2)}
@@ -259,7 +259,7 @@ footer small{display:block;margin-top:80px;color:var(--mist)}
     <li><button aria-pressed="true" data-use="SQL: weekly order forecasts and monthly productivity benchmarks at HIVE.">SQL</button></li>
     <li><button aria-pressed="false" data-use="Metabase: queries used by team leads, operations managers and customer service.">Metabase</button></li>
     <li><button aria-pressed="false" data-use="Power BI: a dashboard on about 100,000 orders, with 5 DAX measures checked against SQL.">Power BI</button></li>
-    <li><button aria-pressed="false" data-use="Python: forecasting German electricity demand over a 365-day backtest.">Python</button></li>
+    <li><button aria-pressed="false" data-use="Python: the Deutsche Bahn arrival analysis and the certified-metrics AI analyst.">Python</button></li>
     <li><button aria-pressed="false" data-use="dbt: ABC-XYZ stock classification over 1.07 million invoice lines.">dbt</button></li>
     <li><button aria-pressed="false" data-use="BigQuery: the same stock classification, with results identical to pandas.">BigQuery</button></li>
     <li><button aria-pressed="false" data-use="DuckDB: 16.4 million planned arrivals at 100 large German stations.">DuckDB</button></li>
@@ -273,21 +273,12 @@ footer small{display:block;margin-top:80px;color:var(--mist)}
     <h2>Selected <em>work</em></h2>
     <ul class="deck">
       <li class="proj">
-        <img src="https://ritikk079.github.io/assets/metrics.webp" alt="Trusted Metrics dashboard">
+        <img src="https://ritikk079.github.io/assets/ecommerce.webp" alt="E-commerce operations Power BI dashboard">
         <div>
-          <h3>Trusted Metrics</h3>
-          <p>An AI analyst limited to 12 tested metrics scored 39 of 40, against 22 for a Gemini model writing its own SQL (first prompt, one run).</p>
-          <small>Python, SQL, LLM</small>
-          <a href="https://ritikk079.github.io/trusted-metrics/dashboard.html">Live dashboard</a><a href="https://github.com/ritikk079/trusted-metrics">Code</a><button class="watch" type="button" data-video="https://ritikk079.github.io/assets/video/metrics" data-title="Trusted Metrics">Watch video</button>
-        </div>
-      </li>
-      <li class="proj">
-        <img src="https://ritikk079.github.io/assets/db.webp" alt="Deutsche Bahn arrival reliability page">
-        <div>
-          <h3>Deutsche Bahn reliability</h3>
-          <p>23.5% of arrivals at 100 large stations ran 6+ minutes late (long distance 48.8%).</p>
-          <small>Python, DuckDB, scikit-learn</small>
-          <a href="https://ritikk079.github.io/db-delays/">Live page</a><a href="https://github.com/ritikk079/db-delays">Code</a><button class="watch" type="button" data-video="https://ritikk079.github.io/assets/video/db" data-title="Deutsche Bahn reliability">Watch video</button>
+          <h3>E-commerce operations</h3>
+          <p>Late orders (6.8% of delivered) were rated 2.27 against 4.29 out of 5. A correlation, found in SQL.</p>
+          <small>SQL, Power BI, DAX</small>
+          <a href="https://github.com/ritikk079/Ecommerce-operations-analytics">Code and dashboard</a><button class="watch" type="button" data-video="https://ritikk079.github.io/assets/video/olist" data-title="E-commerce operations">Watch video</button>
         </div>
       </li>
       <li class="proj">
@@ -300,30 +291,21 @@ footer small{display:block;margin-top:80px;color:var(--mist)}
         </div>
       </li>
       <li class="proj">
-        <img src="https://ritikk079.github.io/assets/returns.webp" alt="Returns Flow dashboard">
+        <img src="https://ritikk079.github.io/assets/db.webp" alt="Deutsche Bahn arrival reliability page">
         <div>
-          <h3>Returns Flow</h3>
-          <p>How long until a return can be sold again? 12,000 synthetic returns traced in SQL, with a median of 3.6 days to restock or write-off.</p>
-          <small>SQL, SQLite, Python (synthetic data)</small>
-          <a href="https://ritikk079.github.io/returns-flow/dashboard.html">Live dashboard</a><a href="https://github.com/ritikk079/returns-flow">Code</a><button class="watch" type="button" data-video="https://ritikk079.github.io/assets/video/returns" data-title="Returns Flow">Watch video</button>
+          <h3>Deutsche Bahn reliability</h3>
+          <p>23.5% of arrivals at 100 large stations ran 6+ minutes late (long distance 48.8%).</p>
+          <small>Python, DuckDB, scikit-learn</small>
+          <a href="https://ritikk079.github.io/db-delays/">Live page</a><a href="https://github.com/ritikk079/db-delays">Code</a><button class="watch" type="button" data-video="https://ritikk079.github.io/assets/video/db" data-title="Deutsche Bahn reliability">Watch video</button>
         </div>
       </li>
       <li class="proj">
-        <img src="https://ritikk079.github.io/assets/forecast.webp" alt="Electricity demand forecast chart">
+        <img src="https://ritikk079.github.io/assets/metrics.webp" alt="Trusted Metrics dashboard">
         <div>
-          <h3>Power demand forecast</h3>
-          <p>2.97% average day-ahead error against 4.05% for the official SMARD forecast (365-day backtest; input data may differ).</p>
-          <small>Python, Chronos-2, LightGBM</small>
-          <a href="https://github.com/ritikk079/german-load-forecast">Code</a><button class="watch" type="button" data-video="https://ritikk079.github.io/assets/video/power" data-title="Power demand forecast">Watch video</button>
-        </div>
-      </li>
-      <li class="proj">
-        <img src="https://ritikk079.github.io/assets/ecommerce.webp" alt="E-commerce operations Power BI dashboard">
-        <div>
-          <h3>E-commerce operations</h3>
-          <p>Late orders (6.8% of delivered) were rated 2.27 against 4.29 out of 5. A correlation, found in SQL.</p>
-          <small>SQL, Power BI, DAX</small>
-          <a href="https://github.com/ritikk079/Ecommerce-operations-analytics">Code and dashboard</a><button class="watch" type="button" data-video="https://ritikk079.github.io/assets/video/olist" data-title="E-commerce operations">Watch video</button>
+          <h3>Trusted Metrics</h3>
+          <p>An AI analyst limited to 12 tested metrics scored 39 of 40, against 22 for a Gemini model writing its own SQL (first prompt, one run).</p>
+          <small>Python, SQL, LLM</small>
+          <a href="https://ritikk079.github.io/trusted-metrics/dashboard.html">Live dashboard</a><a href="https://github.com/ritikk079/trusted-metrics">Code</a><button class="watch" type="button" data-video="https://ritikk079.github.io/assets/video/metrics" data-title="Trusted Metrics">Watch video</button>
         </div>
       </li>
     </ul>
