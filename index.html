@@ -97,8 +97,8 @@
   .fx.wide .show > header { padding-top: 78px; }
   .fx.wide .show > header .sub { display: none; }
   .fx.wide .show h2 { font-size: clamp(26px, 3vw, 44px); }
-  .fx.wide .track { flex: 1; min-height: 0; display: flex; width: 500%; }
-  .fx.wide .slide { width: 20%; flex: none; padding-top: 0; padding-bottom: 0; perspective: 1600px; }
+  .fx.wide .track { flex: 1; min-height: 0; display: flex; width: 600%; }
+  .fx.wide .slide { width: calc(100% / 6); flex: none; padding-top: 0; padding-bottom: 0; perspective: 1600px; }
   .fx.wide .screen { max-width: calc((100vh - 300px) * 1.55); margin: 0 auto; }
   .fx.wide .thumbs { display: flex; justify-content: center; gap: 12px; padding: 0 var(--pad) 22px; }
   .thumbs button { width: 118px; aspect-ratio: 16 / 9; padding: 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden; cursor: pointer; opacity: .45; background: #000; transition: opacity .3s, transform .3s var(--out), border-color .3s; }
@@ -115,6 +115,7 @@
   dialog h3 { font-size: clamp(28px, 4vw, 44px); line-height: 1.05; margin-bottom: 14px; }
   dialog p { color: #dcdce4; }
   dialog .tags { color: var(--muted); font-size: 14px; }
+  dialog video { display: block; width: 100%; aspect-ratio: 16 / 9; margin-top: 64px; background: #000; }
   .close { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #0b0b0f; color: #fff; font-size: 24px; line-height: 1; cursor: pointer; z-index: 2; }
 
   /* Doors */
@@ -263,19 +264,23 @@
 </div>
 
 <section class="show" id="projects">
-  <header><h2>Now showing: my projects</h2><p class="sub">Five stories, each with the numbers and the live links.</p></header>
+  <header><h2>Now showing: my projects</h2><p class="sub">Six stories, each with the numbers and the links.</p></header>
     <div class="track">
       <article class="slide" style="--tone:#ff5263">
-        <div class="words"><p class="stat" data-count="23.5" data-dec="1" data-suffix="%">23.5%</p><p class="what">of train arrivals ran 6+ minutes late</p><h3>Will you make your connection?</h3><p>16,400,000 planned arrivals at 100 large German stations, analysed in DuckDB.</p><p class="tags">Python · DuckDB · scikit-learn</p><div class="buttons"><button class="btn" type="button" data-open="d-db">More info</button><a class="btn grey" href="https://ritikk079.github.io/db-delays/">Live page</a></div></div>
+        <div class="words"><p class="stat" data-count="23.5" data-dec="1" data-suffix="%">23.5%</p><p class="what">of train arrivals ran 6+ minutes late</p><h3>Will you make your connection?</h3><p>16,400,000 planned arrivals at 100 large German stations, analysed in DuckDB.</p><p class="tags">Python · DuckDB · scikit-learn</p><div class="buttons"><button class="btn" type="button" data-open="d-db">More info</button><button class="btn grey" type="button" data-open="d-db" data-play><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5 14 8 3 14.5z"/></svg>Watch video</button><a class="btn grey" href="https://ritikk079.github.io/db-delays/">Live page</a></div></div>
         <button class="screen" type="button" data-open="d-db" aria-label="Details: Will you make your connection?"><span><img src="assets/db.webp" alt="" loading="lazy"></span></button>
       </article>
       <article class="slide" style="--tone:#ff8a3d">
-        <div class="words"><p class="stat" data-count="39" data-dec="0" data-suffix=" / 40">39 / 40</p><p class="what">questions right with tested metrics only</p><h3>Trusted Metrics</h3><p>An AI analyst that knows when to refuse. Gemini writing its own SQL got 22 (one run).</p><p class="tags">Python · SQL · LLM · GitHub Actions</p><div class="buttons"><button class="btn" type="button" data-open="d-tm">More info</button><a class="btn grey" href="https://ritikk079.github.io/trusted-metrics/dashboard.html">Live dashboard</a></div></div>
+        <div class="words"><p class="stat" data-count="39" data-dec="0" data-suffix=" / 40">39 / 40</p><p class="what">questions right with tested metrics only</p><h3>Trusted Metrics</h3><p>An AI analyst that knows when to refuse. Gemini writing its own SQL got 22 (one run).</p><p class="tags">Python · SQL · LLM · GitHub Actions</p><div class="buttons"><button class="btn" type="button" data-open="d-tm">More info</button><button class="btn grey" type="button" data-open="d-tm" data-play><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5 14 8 3 14.5z"/></svg>Watch video</button><a class="btn grey" href="https://ritikk079.github.io/trusted-metrics/dashboard.html">Live dashboard</a></div></div>
         <button class="screen" type="button" data-open="d-tm" aria-label="Details: Trusted Metrics"><span><img src="assets/metrics.webp" alt="" loading="lazy"></span></button>
       </article>
       <article class="slide" style="--tone:#ffd23f">
-        <div class="words"><p class="stat" data-count="14.7" data-dec="1" data-suffix="%">14.7%</p><p class="what">of sales come from just 110 products</p><h3>Stock Priority</h3><p>4,706 products ranked by value and demand stability, to decide what to count and restock first.</p><p class="tags">pandas · dbt · BigQuery · Tableau</p><div class="buttons"><button class="btn" type="button" data-open="d-st">More info</button><a class="btn grey" href="https://ritikk079.github.io/stock-priority/">Live page</a></div></div>
+        <div class="words"><p class="stat" data-count="14.7" data-dec="1" data-suffix="%">14.7%</p><p class="what">of sales come from just 110 products</p><h3>Stock Priority</h3><p>4,706 products ranked by value and demand stability, to decide what to count and restock first.</p><p class="tags">pandas · dbt · BigQuery · Tableau</p><div class="buttons"><button class="btn" type="button" data-open="d-st">More info</button><button class="btn grey" type="button" data-open="d-st" data-play><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5 14 8 3 14.5z"/></svg>Watch video</button><a class="btn grey" href="https://ritikk079.github.io/stock-priority/">Live page</a></div></div>
         <button class="screen" type="button" data-open="d-st" aria-label="Details: Stock Priority"><span><img src="assets/stock.webp" alt="" loading="lazy"></span></button>
+      </article>
+      <article class="slide" style="--tone:#d9a566">
+        <div class="words"><p class="stat" data-count="3.6" data-dec="1" data-suffix=" days">3.6 days</p><p class="what">median from a return arriving to restock or write-off (synthetic data)</p><h3>Returns Flow</h3><p>When can a returned parcel be sold again? 12,000 generated returns, traced through four scans in SQL.</p><p class="tags">SQL · SQLite · Python</p><div class="buttons"><button class="btn" type="button" data-open="d-rf">More info</button><button class="btn grey" type="button" data-open="d-rf" data-play><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5 14 8 3 14.5z"/></svg>Watch video</button><a class="btn grey" href="https://ritikk079.github.io/returns-flow/dashboard.html">Live dashboard</a></div></div>
+        <button class="screen" type="button" data-open="d-rf" aria-label="Details: Returns Flow"><span><img src="assets/returns.webp" alt="" loading="lazy"></span></button>
       </article>
       <article class="slide" style="--tone:#7cc4ff">
         <div class="words"><p class="stat" data-count="2.27" data-dec="2" data-suffix="★">2.27★</p><p class="what">average rating for late orders, against 4.29 on time (a correlation)</p><h3>Late delivery, low stars</h3><p>Power BI dashboard on about 100,000 orders, with 5 DAX measures checked against SQL.</p><p class="tags">SQL · Power BI · DAX</p><div class="buttons"><button class="btn" type="button" data-open="d-ec">More info</button><a class="btn grey" href="https://github.com/ritikk079/Ecommerce-operations-analytics">Code and dashboard</a></div></div>
@@ -286,7 +291,7 @@
         <button class="screen" type="button" data-open="d-lf" aria-label="Details: Tomorrow's power demand"><span><img src="assets/forecast.webp" alt="" loading="lazy"></span></button>
       </article>
     </div>
-  <div class="thumbs"><button type="button" aria-label="Show Deutsche Bahn"><img src="assets/db.webp" alt="" loading="lazy"></button><button type="button" aria-label="Show Trusted Metrics"><img src="assets/metrics.webp" alt="" loading="lazy"></button><button type="button" aria-label="Show Stock Priority"><img src="assets/stock.webp" alt="" loading="lazy"></button><button type="button" aria-label="Show E-commerce"><img src="assets/ecommerce.webp" alt="" loading="lazy"></button><button type="button" aria-label="Show Power demand"><img src="assets/forecast.webp" alt="" loading="lazy"></button></div>
+  <div class="thumbs"><button type="button" aria-label="Show Deutsche Bahn"><img src="assets/db.webp" alt="" loading="lazy"></button><button type="button" aria-label="Show Trusted Metrics"><img src="assets/metrics.webp" alt="" loading="lazy"></button><button type="button" aria-label="Show Stock Priority"><img src="assets/stock.webp" alt="" loading="lazy"></button><button type="button" aria-label="Show Returns Flow"><img src="assets/returns.webp" alt="" loading="lazy"></button><button type="button" aria-label="Show E-commerce"><img src="assets/ecommerce.webp" alt="" loading="lazy"></button><button type="button" aria-label="Show Power demand"><img src="assets/forecast.webp" alt="" loading="lazy"></button></div>
 </section>
 
 <section class="band" id="work">
@@ -384,7 +389,7 @@
 
 <dialog id="d-db" aria-labelledby="h-db">
   <button class="close" type="button" aria-label="Close">×</button>
-  <img src="assets/db.webp" alt="Deutsche Bahn project page" loading="lazy">
+  <video src="assets/video/db.mp4" poster="assets/video/db.jpg" controls playsinline preload="none" aria-label="Will you make your connection?: 20 second video"></video>
   <div class="body">
     <h3 id="h-db">Will you make your connection?</h3>
     <p>16,400,000 planned train arrivals at 100 large German stations, analysed in DuckDB. <b>23.5%</b> ran 6 or more minutes late; for long-distance trains it was <b>48.8%</b>.</p>
@@ -395,7 +400,7 @@
 </dialog>
 <dialog id="d-tm" aria-labelledby="h-tm">
   <button class="close" type="button" aria-label="Close">×</button>
-  <img src="assets/metrics.webp" alt="Trusted Metrics dashboard" loading="lazy">
+  <video src="assets/video/metrics.mp4" poster="assets/video/metrics.jpg" controls playsinline preload="none" aria-label="Trusted Metrics: 20 second video"></video>
   <div class="body">
     <h3 id="h-tm">An AI analyst that knows when to refuse</h3>
     <p>Same 40 questions. Limited to 12 tested metrics it got <b>39 right</b>, mainly through correct refusals. Gemini writing its own SQL got <b>22</b> (one run).</p>
@@ -406,13 +411,24 @@
 </dialog>
 <dialog id="d-st" aria-labelledby="h-st">
   <button class="close" type="button" aria-label="Close">×</button>
-  <img src="assets/stock.webp" alt="Stock Priority dashboard" loading="lazy">
+  <video src="assets/video/stock.mp4" poster="assets/video/stock.jpg" controls playsinline preload="none" aria-label="Stock Priority: 20 second video"></video>
   <div class="body">
     <h3 id="h-st">4,706 products. Which come first?</h3>
     <p>I classified 1.07 million invoice lines by value and demand stability (ABC-XYZ), once in pandas and once in dbt on BigQuery, with identical results.</p>
     <p><b>110 products</b> have high value and steady demand. They are 2.3% of the range and make <b>14.7%</b> of sales, so they are first in line to count and restock.</p>
     <p class="tags">pandas · dbt · BigQuery · Tableau</p>
     <div class="buttons"><a class="btn" href="https://public.tableau.com/app/profile/ritik.kumar1567/viz/Stockpriority/Stockpriority">Tableau Public</a><a class="btn grey" href="https://ritikk079.github.io/stock-priority/">Live page</a><a class="btn grey" href="https://github.com/ritikk079/stock-priority">Code</a></div>
+  </div>
+</dialog>
+<dialog id="d-rf" aria-labelledby="h-rf">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <video src="assets/video/returns.mp4" poster="assets/video/returns.jpg" controls playsinline preload="none" aria-label="Returns Flow: 20 second video"></video>
+  <div class="body">
+    <h3 id="h-rf">When can a return be sold again?</h3>
+    <p><b>All data is synthetic</b>, generated for this project. The slowest 10% of returns take <b>8.3 days or more</b>, and most of their wait is for inspection.</p>
+    <p>SQL data checks find all 150 errors planted in the data, and nothing else.</p>
+    <p class="tags">SQL · SQLite · Python</p>
+    <div class="buttons"><a class="btn" href="https://ritikk079.github.io/returns-flow/dashboard.html">Live dashboard</a><a class="btn grey" href="https://github.com/ritikk079/returns-flow">Code</a></div>
   </div>
 </dialog>
 <dialog id="d-ec" aria-labelledby="h-ec">
@@ -469,12 +485,16 @@
 
   // Project details
   $$('[data-open]').forEach(function (p) {
-    p.addEventListener('click', function () { document.getElementById(p.dataset.open).showModal(); if (smoother) smoother.paused(true); });
+    p.addEventListener('click', function () {
+      var d = document.getElementById(p.dataset.open), v = d.querySelector('video');
+      d.showModal(); if (smoother) smoother.paused(true);
+      if (v && p.hasAttribute('data-play')) { v.currentTime = 0; v.play().catch(function () {}); }
+    });
   });
   $$('dialog').forEach(function (d) {
     d.querySelector('.close').addEventListener('click', function () { d.close(); });
     d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
-    d.addEventListener('close', function () { if (smoother) smoother.paused(false); });
+    d.addEventListener('close', function () { var v = d.querySelector('video'); if (v) v.pause(); if (smoother) smoother.paused(false); });
   });
 
   // Doors
@@ -558,15 +578,15 @@
   mm.add('(min-width: 861px) and (min-height: 560px)', function () {
     root.classList.add('wide');
     var glide = gsap.to('.track', {
-      xPercent: -80, ease: 'none',
+      xPercent: -500 / 6, ease: 'none',
       scrollTrigger: {
-        trigger: '.show', refreshPriority: 1, pin: true, start: 'top top', end: function () { return '+=' + innerWidth * 3.5; }, scrub: true, invalidateOnRefresh: true,
-        snap: { snapTo: 1 / 4, duration: { min: .25, max: .7 }, delay: .08, ease: 'power2.inOut' },
-        onUpdate: function (self) { var n = Math.round(self.progress * 4); thumbs.forEach(function (t, k) { t.classList.toggle('on', k === n); }); }
+        trigger: '.show', refreshPriority: 1, pin: true, start: 'top top', end: function () { return '+=' + innerWidth * 4.4; }, scrub: true, invalidateOnRefresh: true,
+        snap: { snapTo: 1 / 5, duration: { min: .25, max: .7 }, delay: .08, ease: 'power2.inOut' },
+        onUpdate: function (self) { var n = Math.round(self.progress * 5); thumbs.forEach(function (t, k) { t.classList.toggle('on', k === n); }); }
       }
     });
     thumbs[0].classList.add('on');
-    function goTo(n) { var st = glide.scrollTrigger; smoother.scrollTo(st.start + (st.end - st.start) * n / 4, true); }
+    function goTo(n) { var st = glide.scrollTrigger; smoother.scrollTo(st.start + (st.end - st.start) * n / 5, true); }
     var jump = thumbs.map(function (t, n) { var f = function () { goTo(n); }; t.addEventListener('click', f); return f; });
     var focus = slides.map(function (s, n) { var f = function (e) { if (e.target.matches(':focus-visible')) goTo(n); }; s.addEventListener('focusin', f); return f; });
     slides.forEach(function (s, n) {
