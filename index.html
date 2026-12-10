@@ -586,7 +586,8 @@
       }
     });
     thumbs[0].classList.add('on');
-    function goTo(n) { var st = glide.scrollTrigger; smoother.scrollTo(st.start + (st.end - st.start) * n / 5, true); }
+    // drive the scroll position ourselves: smoother.scrollTo(.., true) ignored every second jump inside this pinned section
+    function goTo(n) { var st = glide.scrollTrigger; gsap.to(smoother, { scrollTop: st.start + (st.end - st.start) * n / 5, duration: .8, ease: 'power2.inOut', overwrite: true }); }
     var jump = thumbs.map(function (t, n) { var f = function () { goTo(n); }; t.addEventListener('click', f); return f; });
     var focus = slides.map(function (s, n) { var f = function (e) { if (e.target.matches(':focus-visible')) goTo(n); }; s.addEventListener('focusin', f); return f; });
     slides.forEach(function (s, n) {
