@@ -4,668 +4,469 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ritik Kumar | Data Analyst</title>
-<meta name="description" content="Ritik Kumar, data analyst in Berlin. SQL, Power BI, Tableau, Python, dbt and BigQuery. Work experience, projects and contact.">
-<meta name="theme-color" content="#0b0b0f">
+<meta name="description" content="Ritik Kumar, data analyst in Berlin. SQL, Power BI and Python for operations and e-commerce.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #0b0b0f; --card: #17171e; --text: #fff; --muted: #b6b6c2; --red: #e8202f; --pad: clamp(18px, 4.5vw, 72px);
-    --display: Bahnschrift, "DIN Alternate", "DIN Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
-    --body: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
-    --out: cubic-bezier(.16, 1, .3, 1);
-  }
-  * { box-sizing: border-box; }
-  html { overflow-x: clip; background: var(--bg); }
-  html:not(.fx) { scroll-behavior: smooth; }
-  main { overflow-x: clip; }
-  body { margin: 0; color: var(--text); font: 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
-  ::selection { background: var(--red); color: #fff; }
-  a { color: inherit; text-underline-offset: 5px; }
-  :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-  img { display: block; max-width: 100%; }
-  h1, h2, h3 { font-family: var(--display); font-weight: 700; margin: 0; text-wrap: balance; }
-  h2 { font-size: clamp(30px, 4.4vw, 62px); line-height: 1.02; letter-spacing: -.015em; }
-  p { margin: 0 0 12px; text-wrap: pretty; }
-  .skip { position: absolute; left: -999px; top: 8px; z-index: 90; background: #fff; color: #000; padding: 8px 14px; }
-  .skip:focus { left: 8px; }
+:root{
+  --navy:#121735; --night:#080a17; --cream:#f1eee7; --ink:#171a2e;
+  --blue:#7fb2ee; --blue-deep:#2c5da8; --mist:#c3cbe6;
+  --serif:"Instrument Serif",Georgia,serif;
+  --sans:"Instrument Sans",system-ui,sans-serif;
+  --arch:999px 999px 18px 18px;
+  --pad:clamp(20px,5vw,80px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 1rem/1.6 var(--sans);background:var(--night);color:var(--cream);overflow-x:clip}
+::selection{background:var(--blue);color:var(--night)}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+h1,h2,h3,.serif{font-family:var(--serif);font-weight:400;line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(2.4rem,5.4vw,5rem)}
+em{font-style:italic;color:var(--blue)}
+.light{background:var(--cream);color:var(--ink)}
+.light em{color:var(--blue-deep)}
+.light :focus-visible{outline-color:var(--blue-deep)}
+section{position:relative;padding:clamp(80px,12vh,150px) var(--pad)}
 
-  /* Opening ident */
-  #ident { position: fixed; inset: 0; z-index: 80; background: #000; display: none; place-items: center; cursor: pointer; }
-  #ident.play { display: grid; animation: gone .45s 1.35s forwards; }
-  #ident b { font: 700 clamp(110px, 24vw, 300px)/1 var(--display); color: var(--red); letter-spacing: -.04em; animation: ident 1.8s var(--out) forwards; }
-  @keyframes ident { 0% { transform: scale(.6); opacity: 0; letter-spacing: -.2em; } 35% { opacity: 1; } 70% { transform: scale(1); opacity: 1; } 100% { transform: scale(7); opacity: 0; } }
-  @keyframes gone { to { opacity: 0; visibility: hidden; } }
+nav{position:absolute;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:22px var(--pad);font-size:.9rem}
+nav .name{font:1.5rem var(--serif);text-decoration:none}
+nav ul{display:flex;gap:28px;list-style:none}
+nav ul a{text-decoration:none}
+nav ul a:hover{text-decoration:underline}
 
-  header { position: fixed; inset: 0 0 auto 0; z-index: 30; display: flex; align-items: center; gap: 30px; padding: 16px var(--pad); background: linear-gradient(rgba(0, 0, 0, .75), transparent); transition: background-color .4s; }
-  header.solid { background-color: var(--bg); }
-  .mark { font: 700 30px/1 var(--display); color: var(--red); text-decoration: none; letter-spacing: -.04em; }
-  header nav { display: flex; gap: 22px; font-size: 14.5px; }
-  header nav a { text-decoration: none; color: #e6e6ec; }
-  header nav a:hover { color: #fff; text-decoration: underline; }
-  header .right { margin-left: auto; display: flex; gap: 10px; }
+.btn{display:inline-block;padding:13px 26px;border-radius:99px;background:var(--cream);color:var(--ink);font-weight:600;text-decoration:none;transition:background .25s}
+.btn:hover{background:var(--blue)}
+.light .btn{background:var(--ink);color:var(--cream)}
+.light .btn:hover{background:var(--blue-deep)}
+.btn.ghost{background:none;color:inherit;border:1px solid currentColor}
+.btn.ghost:hover{background:#ffffff1a}
 
-  .btn { display: inline-flex; align-items: center; gap: 10px; font: 600 16px/1 var(--body); padding: 13px 24px; border-radius: 6px; border: 0; background: #fff; color: #000; text-decoration: none; cursor: pointer; transition: transform .25s var(--out), background-color .2s; }
-  .btn:hover { transform: scale(1.05); }
-  .btn.grey { background: rgba(120, 120, 135, .55); color: #fff; }
-  .btn.red { background: var(--red); color: #fff; }
-  .btn.small { padding: 9px 15px; font-size: 14px; }
-  .btn svg { width: 16px; height: 16px; fill: currentColor; }
+/* adjust --focus if you swap the portrait */
+.portrait{--focus:50% 20%;overflow:hidden;border-radius:var(--arch);background:var(--blue-deep)}
+.portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--focus);}
 
-  /* Billboard */
-  .hero { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; display: flex; align-items: center; }
-  .shot { position: absolute; top: 0; right: -16px; bottom: 0; width: calc(56% + 16px); will-change: transform; }
-  .shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 34%; animation: kenburns 18s ease-in-out infinite alternate; transform-origin: 55% 40%; }
-  @keyframes kenburns { to { transform: scale(1.09); } }
-  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--bg) 42%, rgba(11, 11, 15, .72) 52%, rgba(11, 11, 15, 0) 74%), linear-gradient(0deg, var(--bg) 1%, rgba(11, 11, 15, 0) 32%); }
-  .hello { position: relative; z-index: 2; padding: 70px var(--pad) 40px; max-width: 760px; }
-  .hello > * { animation: up .9s var(--out) both; animation-delay: calc(var(--d) * 110ms + var(--wait, 0ms)); }
-  @keyframes up { from { opacity: 0; transform: translateY(34px); } }
-  h1 .ch { display: inline-block; white-space: pre; }
-  h1 { font-size: clamp(52px, 8.4vw, 128px); line-height: .94; letter-spacing: -.025em; margin-bottom: 20px; }
-  .role { display: inline-block; background: #fff; color: #0b0b0f; font: 700 clamp(25px, 3.4vw, 48px)/1.1 var(--display); padding: 12px 24px; border-radius: 8px; transform: rotate(-2.5deg); box-shadow: 0 22px 40px -14px rgba(0, 0, 0, .8); perspective: 500px; margin-bottom: 26px; }
-  .role span { display: inline-block; transform-origin: 50% 0; transition: transform .3s var(--out), opacity .3s; }
-  .role span.flip { transform: rotateX(-90deg); opacity: 0; }
-  .lead { font-size: clamp(17px, 1.5vw, 21px); color: #e2e2ea; max-width: 31em; }
-  .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-  .meta { margin-top: 22px; font-size: 14px; color: var(--muted); }
+/* hero */
+.hero{min-height:max(640px,100svh);padding-top:100px;padding-bottom:0;display:flex;align-items:flex-end;background:radial-gradient(120% 90% at 60% 10%,#2a3670,var(--navy) 50%,var(--night));overflow:hidden}
+.hero .portrait{position:absolute;bottom:0;left:58%;translate:-50% 0;height:90%;aspect-ratio:3/4;border-radius:0;background:none;transform-origin:50% 100%;
+  mask-image:radial-gradient(ellipse 50% 78% at 50% 66%,#000 66%,transparent 100%)}
+.panels{position:absolute;inset:0;perspective:1100px;pointer-events:none}
+.panels img{position:absolute;width:23vw;border-radius:10px;opacity:.5;box-shadow:0 30px 60px #0008}
+.panels img:nth-child(1){left:6%;top:17%;transform:rotateY(28deg)}
+.panels img:nth-child(2){right:4%;top:14%;transform:rotateY(-30deg)}
+.panels img:nth-child(3){right:-3%;top:52%;transform:rotateY(-36deg)}
+.hero-copy{position:relative;z-index:2;padding-bottom:clamp(40px,8vh,90px);text-shadow:0 2px 24px #080a17cc}
+h1{font-size:clamp(3.4rem,8.4vw,6rem)}
+.hero-copy p{max-width:34ch;margin:18px 0 28px;color:var(--mist)}
+.hero-copy .btn{text-shadow:none}
+#wave{position:absolute;inset:0;width:100%;height:100%}
+.hero .portrait,.panels img{will-change:transform}
+.hero .portrait{transform:perspective(900px) rotateY(calc(var(--mx,0)*9deg)) rotateX(calc(var(--my,0)*-6deg))}
+.panels img{translate:calc(var(--mx,0)*-34px) calc(var(--my,0)*-24px)}
+.pause{position:absolute;z-index:3;right:var(--pad);bottom:20px;padding:8px 16px;border-radius:99px;border:1px solid #ffffff55;background:#080a17aa;color:var(--cream);font:500 .8rem var(--sans);cursor:pointer}
+.pause:hover{background:#080a17}
 
-  section.band { padding: clamp(60px, 9vw, 130px) var(--pad) 0; }
-  .sub { color: var(--muted); max-width: 40em; margin-top: 12px; }
+/* intro */
+.intro{display:grid;grid-template-columns:minmax(220px,380px) 1fr;gap:clamp(40px,8vw,130px);align-items:center}
+.intro .portrait{aspect-ratio:3/4.1;background:var(--blue)}
+.intro h2{font-size:clamp(2.2rem,4.6vw,4.2rem);line-height:1.1}
+.intro p{margin-top:28px;max-width:62ch;color:#4a4e66}
 
-  /* Skill ribbon that speeds up with your scroll */
-  .ribbon { position: relative; z-index: 3; overflow: hidden; padding: 26px 0; margin-top: -30px; }
-  .ribbon div { display: flex; width: max-content; font: 700 clamp(26px, 4vw, 56px)/1.3 var(--display); text-transform: uppercase; white-space: nowrap; will-change: transform; }
-  .ribbon span { padding-right: .6em; }
-  .ribbon span::after { content: "/"; color: var(--red); padding-left: .6em; }
-  .ribbon .a { background: var(--red); transform: rotate(-1.4deg); margin: 0 -20px; }
-  .ribbon .b { color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, .5); margin-top: 34px; }
+/* numbers */
+.numbers{background:var(--navy);display:grid;grid-template-columns:1fr minmax(240px,360px) 1fr;gap:40px;align-items:center}
+.figs{display:grid;gap:80px;list-style:none}
+.figs strong{display:block;font:400 clamp(2.8rem,5.5vw,4.8rem)/1 var(--serif);font-variant-numeric:tabular-nums}
+.figs span{display:block;max-width:24ch;margin-top:8px;font-size:.9rem;color:var(--mist)}
+.figs.right{text-align:right}
+.figs.right span{margin-left:auto}
+.card{border-radius:var(--arch);background:linear-gradient(#a9cdf6,#5f93dc);color:var(--night);min-height:480px;padding:150px 36px 44px;display:flex;flex-direction:column;justify-content:space-between;text-align:center;box-shadow:0 40px 80px #0007}
+.card h2{font-size:clamp(2.4rem,3.6vw,3.4rem)}
 
-  /* Project showcase: stacked by default, a sideways cinema when motion is on */
-  .show { position: relative; padding-top: clamp(50px, 8vw, 110px); }
-  .show > header { position: static; display: block; padding: 0 var(--pad); background: none; }
-  .slide { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(22px, 4vw, 64px); align-items: center; padding: 56px var(--pad); }
-  .stat { font: 700 clamp(70px, 10vw, 168px)/.9 var(--display); letter-spacing: -.035em; color: var(--tone); margin: 0; font-variant-numeric: tabular-nums; }
-  .what { font-size: 15px; color: var(--muted); margin-bottom: 22px; }
-  .slide h3 { font-size: clamp(26px, 3vw, 44px); line-height: 1.05; margin-bottom: 12px; }
-  .slide p { max-width: 32em; }
-  .slide .tags { color: var(--muted); font-size: 14px; }
-  .screen { display: block; width: 100%; padding: 10px; border: 0; border-radius: 16px; background: linear-gradient(145deg, #3a3a46, #15151b); cursor: pointer; box-shadow: 0 50px 90px -30px #000, 0 0 120px -50px var(--tone); }
-  .screen span { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 8px; background: #000; }
-  .screen img { width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .9s var(--out); }
-  .screen:hover img { transform: scale(1.07); }
-  .thumbs { display: none; }
-  .fx.wide .show { height: 100vh; overflow: hidden; padding: 0; display: flex; flex-direction: column; }
-  .fx.wide .show > header { padding-top: 78px; }
-  .fx.wide .show > header .sub { display: none; }
-  .fx.wide .show h2 { font-size: clamp(26px, 3vw, 44px); }
-  .fx.wide .track { flex: 1; min-height: 0; display: flex; width: 600%; }
-  .fx.wide .slide { width: calc(100% / 6); flex: none; padding-top: 0; padding-bottom: 0; perspective: 1600px; }
-  .fx.wide .screen { max-width: calc((100vh - 300px) * 1.55); margin: 0 auto; }
-  .fx.wide .thumbs { display: flex; justify-content: center; gap: 12px; padding: 0 var(--pad) 22px; }
-  .thumbs button { width: 118px; aspect-ratio: 16 / 9; padding: 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden; cursor: pointer; opacity: .45; background: #000; transition: opacity .3s, transform .3s var(--out), border-color .3s; }
-  .thumbs button.on { opacity: 1; border-color: var(--red); transform: translateY(-6px) scale(1.08); }
-  .thumbs img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+/* element table */
+.table-sec{background:var(--night)}
+.table-sec>p{margin:16px 0 48px;max-width:56ch;color:var(--mist)}
+.elements{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;list-style:none}
+.elements li{aspect-ratio:1;border:1px solid #ffffff2e;border-radius:8px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;transition:translate .25s,background .25s}
+.elements li:hover{translate:0 -6px;background:#ffffff12}
+.elements b{font:400 2.6rem/1 var(--serif)}
+.elements span{font-size:.76rem;line-height:1.3;color:var(--mist)}
+.elements li.job{background:var(--blue);border-color:var(--blue);color:var(--night)}
+.elements li.job span{color:var(--night)}
+.elements li.job:hover{background:#a9cdf6}
 
-  /* Project detail */
-  dialog { width: min(860px, 94vw); max-height: 90vh; padding: 0; border: 0; border-radius: 14px; background: var(--card); color: #fff; overflow: auto; box-shadow: 0 40px 100px #000; }
-  dialog[open] { animation: pop .45s var(--out); }
-  @keyframes pop { from { opacity: 0; transform: scale(.88) translateY(40px); } }
-  dialog::backdrop { background: rgba(0, 0, 0, .78); }
-  dialog img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; object-position: top left; }
-  dialog .body { padding: 26px clamp(18px, 4vw, 40px) 34px; }
-  dialog h3 { font-size: clamp(28px, 4vw, 44px); line-height: 1.05; margin-bottom: 14px; }
-  dialog p { color: #dcdce4; }
-  dialog .tags { color: var(--muted); font-size: 14px; }
-  dialog video { display: block; width: 100%; aspect-ratio: 16 / 9; margin-top: 64px; background: #000; }
-  .close { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #0b0b0f; color: #fff; font-size: 24px; line-height: 1; cursor: pointer; z-index: 2; }
+/* stack chips */
+.chips{display:flex;flex-wrap:wrap;gap:18px;margin:64px 0 36px;list-style:none}
+.chips button{width:112px;height:112px;border-radius:50%;border:0;background:var(--ink);color:var(--cream);font:500 .9rem var(--sans);cursor:pointer;box-shadow:0 14px 28px #171a2e40;transition:translate .3s cubic-bezier(.16,1,.3,1),background .3s}
+.chips li:nth-child(even){margin-top:36px}
+.chips button:hover,.chips button[aria-pressed=true]{translate:0 -14px;background:var(--blue-deep)}
+#use{font:italic 1.7rem/1.3 var(--serif);min-height:5.2rem;max-width:40ch}
 
-  /* Doors */
-  .facts { display: flex; flex-wrap: wrap; gap: 14px 44px; margin-top: 24px; }
-  .facts b { display: block; font: 700 clamp(34px, 4vw, 56px)/1 var(--display); color: var(--red); }
-  .facts span { font-size: 14px; color: var(--muted); }
-  .hint { text-align: center; margin: 62px 0 0; font-size: 14px; color: var(--muted); }
-  .doors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 2.4vw, 34px); max-width: 1200px; margin: 46px auto 0; }
-  .doorway { position: relative; height: clamp(390px, 33vw, 470px); perspective: 1400px; border-radius: 130px 130px 4px 4px; }
-  .room { position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(120% 80% at 50% 20%, #fff6da, #ffd98a 55%, #d99a3d); color: #231503; padding: 56px 14px 18px; display: flex; flex-direction: column; justify-content: center; text-align: center; font-size: 14.5px; line-height: 1.5; box-shadow: 0 0 0 8px #24242d; }
-  .room b { font: 700 21px/1.15 var(--display); display: block; margin-bottom: 10px; }
-  .door { position: absolute; inset: 0; border: 0; padding: 0; border-radius: inherit; cursor: pointer; color: #fff; transform-origin: 0 50%; transition: transform 1s var(--out); background: linear-gradient(90deg, rgba(0, 0, 0, .35), rgba(255, 255, 255, .08) 20%, rgba(0, 0, 0, 0) 80%, rgba(0, 0, 0, .3)), var(--c); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); font: inherit; }
-  .door::before { content: ""; position: absolute; inset: 22px 20px; border: 2px solid rgba(0, 0, 0, .28); border-radius: 110px 110px 3px 3px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .12); }
-  .door::after { content: ""; position: absolute; right: 18px; top: 58%; width: 15px; height: 15px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3bf, #c9952c 60%, #7a5a10); box-shadow: 0 4px 8px rgba(0, 0, 0, .5); }
-  .plate { position: absolute; left: 50%; top: 34%; transform: translateX(-50%); width: 78%; background: linear-gradient(#f7df94, #c99f3e); color: #2c1d00; border-radius: 4px; padding: 10px 6px; font: 700 clamp(14px, 1.4vw, 19px)/1.2 var(--display); box-shadow: 0 6px 12px rgba(0, 0, 0, .4); }
-  .doorway:nth-child(1) { z-index: 4; } .doorway:nth-child(2) { z-index: 3; } .doorway:nth-child(3) { z-index: 2; }
-  .doorway::after { content: ""; position: absolute; left: -12%; right: -12%; top: 100%; height: 70px; background: radial-gradient(50% 100% at 50% 0, rgba(255, 214, 130, .75), transparent 75%); opacity: 0; transition: opacity .8s; pointer-events: none; }
-  .doorway.open::after { opacity: 1; }
-  .doorway:hover .door { transform: rotateY(-22deg); }
-  .doorway.open .door { transform: rotateY(-94deg); }
-  .doorway:not(.open) .room { visibility: hidden; transition: visibility 0s 1s; }
-  .doorway:hover .room, .doorway:focus-within .room { visibility: visible; transition: none; }
-  .doorway.open .door::before, .doorway.open .door::after, .doorway.open .plate { opacity: 0; transition: opacity .3s .3s; }
-  .doorway.open .door { box-shadow: 14px 0 30px rgba(0, 0, 0, .5); }
+/* work */
+.work{padding:0}
+.stage{min-height:100svh;padding:70px var(--pad) 40px;display:flex;flex-direction:column;gap:36px;background:radial-gradient(70% 55% at 50% 60%,#1d2650,var(--night))}
+.deck{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.proj{background:var(--navy);border:1px solid #ffffff24;border-radius:14px;overflow:hidden;box-shadow:0 40px 80px #0009}
+.proj img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;background:#fff}
+.proj div{padding:22px 24px 26px}
+.proj h3{font-size:2rem}
+.proj p{margin:10px 0 14px;font-size:.93rem;color:var(--mist)}
+.proj small{display:block;margin-bottom:12px;color:var(--blue)}
+.proj a{margin-right:18px;font-weight:600;font-size:.9rem}
+.work.is-3d{height:420vh}
+.is-3d .stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.is-3d .deck{display:block;position:relative;flex:1;perspective:1400px;transform-style:preserve-3d}
+.is-3d .proj{position:absolute;left:50%;top:0;width:min(520px,44vw,calc((100svh - 200px)*.98));margin-left:calc(min(520px,44vw,calc((100svh - 200px)*.98))/-2)}
 
-  /* Back in time */
-  .time { margin-top: clamp(60px, 9vw, 130px); }
-  .time .stage { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 80px var(--pad) 30px; overflow: hidden; background: radial-gradient(70% 90% at 15% 55%, rgba(232, 32, 47, .2), transparent 70%); }
-  .fx .time .stage { height: 100vh; height: 100svh; }
-  html:not(.fx) .year, html:not(.fx) .ticks { display: none; }
-  html:not(.fx) .event { grid-area: auto; opacity: 1; transform: none; pointer-events: auto; }
-  .year { display: flex; font: 700 clamp(96px, 17vw, 260px)/1 var(--display); height: 1em; overflow: hidden; letter-spacing: -.03em; margin-top: 12px; }
-  .digit { display: block; height: 1em; }
-  .digit i { display: block; font-style: normal; transition: transform .8s var(--out); }
-  .digit i span { display: block; height: 1em; width: .56em; text-align: center; }
-  .events { display: grid; }
-  .event { grid-area: 1 / 1; align-self: center; opacity: 0; transform: translateY(60px); transition: opacity .5s var(--out), transform .7s var(--out); pointer-events: none; }
-  .event.now { opacity: 1; transform: none; pointer-events: auto; }
-  .event div { background: var(--card); border-radius: 12px; padding: 20px 24px; margin-bottom: 12px; }
-  .event b { display: block; font: 700 22px/1.25 var(--display); margin-bottom: 4px; }
-  .event span { display: block; color: var(--muted); font-size: 15px; }
-  .ticks { display: flex; gap: 6px; margin-top: 26px; }
-  .ticks i { width: 38px; height: 4px; background: #34343f; border-radius: 2px; }
-  .ticks i.on { background: var(--red); }
-  .fx .event.now div { animation: deal .6s var(--out) backwards; }
-  .fx .event.now div:nth-child(2) { animation-delay: .08s; }
-  .fx .event.now div:nth-child(3) { animation-delay: .16s; }
-  @keyframes deal { from { opacity: 0; transform: translateX(70px) rotate(4deg); } }
+/* history + contact */
+.history{display:grid;grid-template-columns:1fr 1.6fr;gap:60px;align-items:start}
+.history ol{list-style:none}
+.history li{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:26px 0;border-top:1px solid #171a2e26}
+.history time{font-size:.9rem;color:#4a4e66;font-variant-numeric:tabular-nums}
+.history h3{font-size:1.7rem;margin-bottom:6px}
+footer{padding:clamp(90px,16vh,180px) var(--pad) 40px;text-align:center;background:radial-gradient(90% 100% at 50% 0,#2a3670,var(--night) 70%)}
+footer p{margin:20px auto 32px;max-width:46ch;color:var(--mist)}
+footer .links{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+footer small{display:block;margin-top:80px;color:var(--mist)}
 
-  /* Quick CV + contact */
-  .cv { padding: 110px var(--pad) 40px; }
-  .cv-in { max-width: 1080px; margin: 0 auto; }
-  .cv h2 { margin-bottom: 16px; }
-  .cv-in > p { max-width: 68ch; color: #dcdce4; }
-  .row { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 28px; padding: 30px 0; border-top: 1px solid #2c2c37; }
-  .row h3 { font-size: 23px; color: var(--red); }
-  .item + .item { margin-top: 18px; }
-  .item b { display: block; }
-  .item span { color: var(--muted); font-size: 15.5px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0 0 10px; }
-  .chips li { font-size: 14.5px; padding: 5px 13px; border-radius: 6px; background: var(--card); }
-  .chips.job li { background: #fff; color: #0b0b0f; font-weight: 600; }
-  .contact { margin: 60px var(--pad) 0; padding: clamp(50px, 8vw, 110px) 20px; text-align: center; border-radius: 18px; background: radial-gradient(90% 130% at 50% 120%, #b0121f, #3a070c 55%, #14141a 80%); }
-  .contact h2 { font-size: clamp(42px, 7vw, 108px); margin-bottom: 14px; }
-  .mail { display: inline-block; font: 700 clamp(21px, 3.4vw, 44px) var(--display); word-break: break-all; margin: 8px 0 22px; }
-  .contact .buttons { justify-content: center; margin-top: 0; }
-  footer { text-align: center; padding: 34px 20px; font-size: 14px; color: var(--muted); }
-
-  @media (max-width: 860px) {
-    header { gap: 14px; }
-    header nav { display: none; }
-    .btn { font-size: 14.5px; padding: 11px 17px; }
-    .btn.small { padding: 8px 12px; font-size: 13px; }
-    .hero { align-items: flex-end; }
-    .shot { width: 100%; bottom: 24%; }
-    .shot img { object-position: 50% 30%; }
-    .hero::after { background: linear-gradient(0deg, var(--bg) 32%, rgba(11, 11, 15, .75) 46%, rgba(11, 11, 15, 0) 66%); }
-    .hello { padding-bottom: 26px; }
-    h1 { margin-bottom: 12px; }
-    .role { margin-bottom: 14px; padding: 8px 16px; }
-    .lead { font-size: 15.5px; }
-    .buttons { margin-top: 14px; }
-    .meta { margin-top: 12px; font-size: 13px; }
-    .slide { grid-template-columns: 1fr; gap: 20px; padding-top: 34px; padding-bottom: 34px; }
-    .slide .screen { grid-row: 1; }
-    .ribbon { margin-top: -10px; padding: 18px 0; }
-    .doors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .doorway { height: 330px; border-radius: 80px 80px 4px 4px; }
-    .door::before { inset: 12px 11px; border-radius: 70px 70px 3px 3px; }
-    .room { padding: 34px 8px 8px; font-size: 12px; line-height: 1.4; }
-    .room b { font-size: 16px; margin-bottom: 6px; }
-    .time .stage { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 18px; align-items: start; }
-    .events { align-self: stretch; }
-    .event { align-self: start; }
-    .event div { padding: 14px 16px; margin-bottom: 8px; }
-    .event b { font-size: 18px; }
-    .event span { font-size: 13.5px; line-height: 1.45; }
-    .ticks { margin-top: 10px; }
-    .row { grid-template-columns: 1fr; gap: 12px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-  }
-  @media print { header, #ident, .hero, .ribbon, .show, .band, .time, .contact, footer { display: none; } }
+@media (max-width:900px){
+  nav ul{gap:16px}
+  .hero{flex-direction:column;justify-content:flex-end;align-items:stretch}
+  .hero .portrait{position:relative;left:auto;translate:none;height:56svh;max-width:100%;margin:0 auto -40px}
+  .panels{display:none}
+  .intro,.numbers,.history{grid-template-columns:1fr}
+  .intro .portrait{max-width:360px;width:100%;margin:0 auto}
+  .numbers .card{order:-1;max-width:360px;width:100%;margin:0 auto}
+  .figs{gap:44px;text-align:center}
+  .figs span,.figs.right span{margin-inline:auto}
+  .figs.right{text-align:center}
+}
+@media (max-width:560px){
+  nav .name{font-size:1.2rem}
+  .history li{grid-template-columns:1fr;gap:4px}
+  .chips button{width:92px;height:92px;font-size:.8rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
 </style>
-<noscript><style>.room { visibility: visible !important; } .door { display: none; }</style></noscript>
 </head>
 <body>
-<a class="skip" href="#cv">Skip to the quick CV</a>
-<div id="ident" aria-hidden="true"><b>RK</b></div>
 
-<header>
-  <a class="mark" href="#top" aria-label="Ritik Kumar, home">RK</a>
-  <nav aria-label="Sections">
-    <a href="#projects">Projects</a>
-    <a href="#work">Day job</a>
-    <a href="#time">Back in time</a>
-  </nav>
-  <div class="right">
-    <a class="btn small grey" href="#cv">Quick CV</a>
-    <a class="btn small red" href="#contact">Contact</a>
-  </div>
-</header>
+<nav>
+  <a class="name" href="#top">Ritik Kumar</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
 
-<div id="smooth-wrapper"><div id="smooth-content">
 <main id="top">
-
-<section class="hero" aria-label="Introduction">
-  <div class="shot"><img src="assets/ritik.webp" alt="Ritik Kumar" width="851" height="1280" fetchpriority="high"></div>
-  <div class="hello">
-    <h1 style="--d:0">Hi, I'm Ritik.</h1>
-    <div style="--d:1"><p class="role" aria-label="Data Analyst"><span id="role" aria-hidden="true">Data Analyst</span></p></div>
-    <p class="lead" style="--d:2">I write the SQL that managers plan with at a Berlin fulfilment centre, and build data projects you can open and try.</p>
-    <div class="buttons" style="--d:3">
-      <a class="btn" href="#projects"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5 14 8 3 14.5z"/></svg>See my work</a>
-      <a class="btn grey" href="#cv">Quick CV</a>
-    </div>
-    <p class="meta" style="--d:4">Berlin · One month's notice · English fluent, German A2</p>
+<section class="hero">
+  <canvas id="wave" aria-hidden="true"></canvas>
+  <button class="pause" type="button">Pause motion</button>
+  <div class="panels" aria-hidden="true">
+    <img src="https://ritikk079.github.io/assets/db.webp" alt="">
+    <img src="https://ritikk079.github.io/assets/metrics.webp" alt="">
+    <img src="https://ritikk079.github.io/assets/stock.webp" alt="">
+  </div>
+  <div class="portrait"><img src="assets/portrait-pro.jpg" alt="Ritik Kumar"></div>
+  <div class="hero-copy">
+    <h1>Data Analyst<br><em>for operations</em></h1>
+    <p>SQL, Power BI and Python. Based in Berlin, working in e-commerce fulfilment.</p>
+    <a class="btn" href="#work">See my work</a>
   </div>
 </section>
 
-<div class="ribbon" aria-hidden="true">
-  <div class="a"><div><span>SQL</span><span>Power BI</span><span>Python</span><span>dbt</span><span>BigQuery</span><span>Tableau</span><span>DuckDB</span><span>Metabase</span><span>SQL</span><span>Power BI</span><span>Python</span><span>dbt</span><span>BigQuery</span><span>Tableau</span><span>DuckDB</span><span>Metabase</span></div></div>
-  <div class="b"><div><span>16.4M arrivals</span><span>39 / 40</span><span>14.7% of sales</span><span>~95% forecast</span><span>1,000+ returns a day</span><span>4,706 products</span><span>16.4M arrivals</span><span>39 / 40</span><span>14.7% of sales</span><span>~95% forecast</span><span>1,000+ returns a day</span><span>4,706 products</span></div></div>
-</div>
-
-<section class="show" id="projects">
-  <header><h2>Now showing: my projects</h2><p class="sub">Six stories, each with the numbers and the links.</p></header>
-    <div class="track">
-      <article class="slide" style="--tone:#ff5263">
-        <div class="words"><p class="stat" data-count="23.5" data-dec="1" data-suffix="%">23.5%</p><p class="what">of train arrivals ran 6+ minutes late</p><h3>Will you make your connection?</h3><p>16,400,000 planned arrivals at 100 large German stations, analysed in DuckDB.</p><p class="tags">Python · DuckDB · scikit-learn</p><div class="buttons"><button class="btn" type="button" data-open="d-db">More info</button><button class="btn grey" type="button" data-open="d-db" data-play><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5 14 8 3 14.5z"/></svg>Watch video</button><a class="btn grey" href="https://ritikk079.github.io/db-delays/">Live page</a></div></div>
-        <button class="screen" type="button" data-open="d-db" aria-label="Details: Will you make your connection?"><span><img src="assets/db.webp" alt="" loading="lazy"></span></button>
-      </article>
-      <article class="slide" style="--tone:#ff8a3d">
-        <div class="words"><p class="stat" data-count="39" data-dec="0" data-suffix=" / 40">39 / 40</p><p class="what">questions right with tested metrics only</p><h3>Trusted Metrics</h3><p>An AI analyst that knows when to refuse. Gemini writing its own SQL got 22 (one run).</p><p class="tags">Python · SQL · LLM · GitHub Actions</p><div class="buttons"><button class="btn" type="button" data-open="d-tm">More info</button><button class="btn grey" type="button" data-open="d-tm" data-play><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5 14 8 3 14.5z"/></svg>Watch video</button><a class="btn grey" href="https://ritikk079.github.io/trusted-metrics/dashboard.html">Live dashboard</a></div></div>
-        <button class="screen" type="button" data-open="d-tm" aria-label="Details: Trusted Metrics"><span><img src="assets/metrics.webp" alt="" loading="lazy"></span></button>
-      </article>
-      <article class="slide" style="--tone:#ffd23f">
-        <div class="words"><p class="stat" data-count="14.7" data-dec="1" data-suffix="%">14.7%</p><p class="what">of sales come from just 110 products</p><h3>Stock Priority</h3><p>4,706 products ranked by value and demand stability, to decide what to count and restock first.</p><p class="tags">pandas · dbt · BigQuery · Tableau</p><div class="buttons"><button class="btn" type="button" data-open="d-st">More info</button><button class="btn grey" type="button" data-open="d-st" data-play><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5 14 8 3 14.5z"/></svg>Watch video</button><a class="btn grey" href="https://ritikk079.github.io/stock-priority/">Live page</a></div></div>
-        <button class="screen" type="button" data-open="d-st" aria-label="Details: Stock Priority"><span><img src="assets/stock.webp" alt="" loading="lazy"></span></button>
-      </article>
-      <article class="slide" style="--tone:#d9a566">
-        <div class="words"><p class="stat" data-count="3.6" data-dec="1" data-suffix=" days">3.6 days</p><p class="what">median from a return arriving to restock or write-off (synthetic data)</p><h3>Returns Flow</h3><p>When can a returned parcel be sold again? 12,000 generated returns, traced through four scans in SQL.</p><p class="tags">SQL · SQLite · Python</p><div class="buttons"><button class="btn" type="button" data-open="d-rf">More info</button><button class="btn grey" type="button" data-open="d-rf" data-play><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5 14 8 3 14.5z"/></svg>Watch video</button><a class="btn grey" href="https://ritikk079.github.io/returns-flow/dashboard.html">Live dashboard</a></div></div>
-        <button class="screen" type="button" data-open="d-rf" aria-label="Details: Returns Flow"><span><img src="assets/returns.webp" alt="" loading="lazy"></span></button>
-      </article>
-      <article class="slide" style="--tone:#7cc4ff">
-        <div class="words"><p class="stat" data-count="2.27" data-dec="2" data-suffix="★">2.27★</p><p class="what">average rating for late orders, against 4.29 on time (a correlation)</p><h3>Late delivery, low stars</h3><p>Power BI dashboard on about 100,000 orders, with 5 DAX measures checked against SQL.</p><p class="tags">SQL · Power BI · DAX</p><div class="buttons"><button class="btn" type="button" data-open="d-ec">More info</button><a class="btn grey" href="https://github.com/ritikk079/Ecommerce-operations-analytics">Code and dashboard</a></div></div>
-        <button class="screen" type="button" data-open="d-ec" aria-label="Details: Late delivery, low stars"><span><img src="assets/ecommerce.webp" alt="" loading="lazy"></span></button>
-      </article>
-      <article class="slide" style="--tone:#4ade9a">
-        <div class="words"><p class="stat" data-count="2.97" data-dec="2" data-suffix="%">2.97%</p><p class="what">average error, against 4.05% for the official forecast (365-day backtest)</p><h3>Tomorrow's power demand</h3><p>Hourly German electricity demand, forecast a day ahead with a pretrained model and with LightGBM.</p><p class="tags">Python · Chronos-2 · LightGBM</p><div class="buttons"><button class="btn" type="button" data-open="d-lf">More info</button><a class="btn grey" href="https://github.com/ritikk079/german-load-forecast">Code</a></div></div>
-        <button class="screen" type="button" data-open="d-lf" aria-label="Details: Tomorrow's power demand"><span><img src="assets/forecast.webp" alt="" loading="lazy"></span></button>
-      </article>
-    </div>
-  <div class="thumbs"><button type="button" aria-label="Show Deutsche Bahn"><img src="assets/db.webp" alt="" loading="lazy"></button><button type="button" aria-label="Show Trusted Metrics"><img src="assets/metrics.webp" alt="" loading="lazy"></button><button type="button" aria-label="Show Stock Priority"><img src="assets/stock.webp" alt="" loading="lazy"></button><button type="button" aria-label="Show Returns Flow"><img src="assets/returns.webp" alt="" loading="lazy"></button><button type="button" aria-label="Show E-commerce"><img src="assets/ecommerce.webp" alt="" loading="lazy"></button><button type="button" aria-label="Show Power demand"><img src="assets/forecast.webp" alt="" loading="lazy"></button></div>
-</section>
-
-<section class="band" id="work">
-  <h2 class="reveal">What happens behind the doors</h2>
-  <p class="sub">My day job: Inventory Management Associate (part-time) at HIVE Technologies GmbH, an e-commerce fulfilment centre (3PL) in Berlin. Open a door.</p>
-  <div class="facts">
-    <div><b>~95%</b><span>weekly order forecast accuracy, outside unannounced campaigns</span></div>
-    <div><b>1,000+</b><span>returns a day</span></div>
-    <div><b>230+</b><span>merchants</span></div>
-    <div><b>1,000+</b><span>SKUs</span></div>
-  </div>
-  <div class="doors">
-    <div class="doorway"><div class="room" id="r1"><b>Staffing forecast</b>Weekly order forecasts from past order data. Managers spread the week's orders across days, with aging orders before noon and problem orders first.</div><button class="door" type="button" style="--c:#8e1f2f" aria-expanded="false" aria-controls="r1"><span class="plate">Staffing forecast</span></button></div>
-    <div class="doorway"><div class="room" id="r2"><b>Performance benchmarks</b>Monthly items picked or packed per hour, per department and merchant, from the top 5 workers' average with outliers removed. Used for hiring, probation and training.</div><button class="door" type="button" style="--c:#2b3a7e" aria-expanded="false" aria-controls="r2"><span class="plate">Performance benchmarks</span></button></div>
-    <div class="doorway"><div class="room" id="r3"><b>Floor bottlenecks</b>Delays between inbound, inventory, returns, B2B, sorting and reshuffling.</div><button class="door" type="button" style="--c:#17614f" aria-expanded="false" aria-controls="r3"><span class="plate">Floor bottlenecks</span></button></div>
-    <div class="doorway"><div class="room" id="r4"><b>Metabase reporting</b>SQL queries for team leads, operations managers and customer service.</div><button class="door" type="button" style="--c:#a2521a" aria-expanded="false" aria-controls="r4"><span class="plate">Metabase reporting</span></button></div>
+<section class="intro light" id="about">
+  <div class="portrait"><img src="assets/portrait-pro.jpg" alt=""></div>
+  <div>
+    <h2 id="statement">I’m Ritik, a data analyst turning warehouse data into <em>plans people use</em>.</h2>
+    <p>M.Sc. Data Science graduate working part-time in a Berlin 3PL fulfilment centre. There I write the Metabase SQL that managers plan with: a weekly order forecast for daily headcount, and monthly productivity benchmarks for hiring and training.</p>
   </div>
 </section>
 
-<section class="time" id="time">
+<section class="numbers">
+  <ul class="figs">
+    <li><strong>~95%</strong><span>weekly order forecast accuracy, outside unannounced merchant campaigns</span></li>
+    <li><strong>16.4M</strong><span>planned train arrivals analysed in DuckDB</span></li>
+  </ul>
+  <div class="card">
+    <h2>SQL that managers plan with</h2>
+    <p>Inventory Management Associate (part-time), HIVE Technologies</p>
+  </div>
+  <ul class="figs right">
+    <li><strong>1,000+</strong><span>returns a day at the fulfilment centre where I work</span></li>
+    <li><strong>39/40</strong><span>test questions right for my certified-metrics AI analyst (one run)</span></li>
+  </ul>
+</section>
+
+<section class="table-sec">
+  <h2>My periodic table</h2>
+  <p>Blue tiles are what I use on the job. The rest come from projects, my internship and studies.</p>
+  <ul class="elements">
+    <li class="job"><b>Sq</b><span>SQL</span></li>
+    <li class="job"><b>Mb</b><span>Metabase</span></li>
+    <li class="job"><b>Wm</b><span>WMS</span></li>
+    <li class="job"><b>Dv</b><span>Data validation</span></li>
+    <li class="job"><b>Ir</b><span>Inventory reconciliation</span></li>
+    <li><b>Pb</b><span>Power BI (DAX)</span></li>
+    <li><b>Tb</b><span>Tableau</span></li>
+    <li><b>Py</b><span>Python</span></li>
+    <li><b>Pd</b><span>Pandas, NumPy</span></li>
+    <li><b>Sk</b><span>Scikit-learn</span></li>
+    <li><b>Dt</b><span>dbt</span></li>
+    <li><b>Bq</b><span>BigQuery</span></li>
+    <li><b>Dk</b><span>DuckDB</span></li>
+    <li><b>Sl</b><span>SQLite</span></li>
+    <li><b>Et</b><span>ETL pipelines</span></li>
+    <li><b>Ts</b><span>Time series forecasting</span></li>
+    <li><b>Lg</b><span>LightGBM</span></li>
+    <li><b>Ab</b><span>A/B test analysis</span></li>
+    <li><b>Gm</b><span>Gemini API</span></li>
+    <li><b>Gh</b><span>Git, GitHub Actions</span></li>
+    <li><b>Ex</b><span>Excel</span></li>
+  </ul>
+</section>
+
+<section class="light">
+  <h2>The stack, <em>in your hands</em></h2>
+  <ul class="chips">
+    <li><button aria-pressed="true" data-use="SQL: weekly order forecasts and monthly productivity benchmarks at HIVE.">SQL</button></li>
+    <li><button aria-pressed="false" data-use="Metabase: queries used by team leads, operations managers and customer service.">Metabase</button></li>
+    <li><button aria-pressed="false" data-use="Power BI: a dashboard on about 100,000 orders, with 5 DAX measures checked against SQL.">Power BI</button></li>
+    <li><button aria-pressed="false" data-use="Python: forecasting German electricity demand over a 365-day backtest.">Python</button></li>
+    <li><button aria-pressed="false" data-use="dbt: ABC-XYZ stock classification over 1.07 million invoice lines.">dbt</button></li>
+    <li><button aria-pressed="false" data-use="BigQuery: the same stock classification, with results identical to pandas.">BigQuery</button></li>
+    <li><button aria-pressed="false" data-use="DuckDB: 16.4 million planned arrivals at 100 large German stations.">DuckDB</button></li>
+    <li><button aria-pressed="false" data-use="Tableau: a public dashboard showing which products to count and restock first.">Tableau</button></li>
+  </ul>
+  <p id="use" aria-live="polite">SQL: weekly order forecasts and monthly productivity benchmarks at HIVE.</p>
+</section>
+
+<section class="work" id="work">
   <div class="stage">
-    <div>
-      <h2>Let's go back in time.</h2>
-      <p class="year" id="year" aria-live="polite" aria-label="2026"></p>
-      <div class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-    </div>
-    <div class="events">
-      <article class="event now" data-year="2026">
-        <div><b>Inventory Management Associate (part-time)</b><span>HIVE Technologies GmbH, Berlin · Oct 2024 – present</span></div>
-        <div><b>Looking for data analyst roles</b><span>One month's notice, based in Berlin.</span></div>
-      </article>
-      <article class="event" data-year="2025">
-        <div><b>M.Sc. Data Science, Artificial Intelligence &amp; Digital Business</b><span>GISMA University of Applied Sciences, Potsdam · completed Apr 2025</span></div>
-        <div><b>Thesis</b><span>EEG signal analysis with machine learning (Python, SHAP).</span></div>
-      </article>
-      <article class="event" data-year="2024">
-        <div><b>Data Science Intern · Boom Panda</b><span>Mar – Aug 2024, remote. Python and SQL on user, sales, ad campaign and partner data.</span></div>
-        <div><b>Started the M.Sc. at GISMA</b><span>April 2024.</span></div>
-        <div><b>Joined HIVE Technologies</b><span>October 2024.</span></div>
-      </article>
-      <article class="event" data-year="2023">
-        <div><b>Bachelor of Engineering, Computer Engineering</b><span>NBN School of Engineering, Pune · completed Jun 2023</span></div>
-      </article>
-      <article class="event" data-year="2019">
-        <div><b>Where it started</b><span>Began studying computer engineering in Pune, July 2019.</span></div>
-      </article>
-    </div>
+    <h2>Selected <em>work</em></h2>
+    <ul class="deck">
+      <li class="proj">
+        <img src="https://ritikk079.github.io/assets/metrics.webp" alt="Trusted Metrics dashboard">
+        <div>
+          <h3>Trusted Metrics</h3>
+          <p>An AI analyst limited to 12 tested metrics scored 39 of 40, against 22 for a Gemini model writing its own SQL (one run).</p>
+          <small>Python, SQL, LLM</small>
+          <a href="https://ritikk079.github.io/trusted-metrics/dashboard.html">Live dashboard</a><a href="https://github.com/ritikk079/trusted-metrics">Code</a>
+        </div>
+      </li>
+      <li class="proj">
+        <img src="https://ritikk079.github.io/assets/db.webp" alt="Deutsche Bahn arrival reliability page">
+        <div>
+          <h3>Deutsche Bahn reliability</h3>
+          <p>23.5% of arrivals at 100 large stations ran 6+ minutes late (long distance 48.8%).</p>
+          <small>Python, DuckDB, scikit-learn</small>
+          <a href="https://ritikk079.github.io/db-delays/">Live page</a><a href="https://github.com/ritikk079/db-delays">Code</a>
+        </div>
+      </li>
+      <li class="proj">
+        <img src="https://ritikk079.github.io/assets/stock.webp" alt="Stock priority dashboard">
+        <div>
+          <h3>Stock Priority</h3>
+          <p>110 of 4,706 products bring 14.7% of sales and are first in line to count and restock.</p>
+          <small>dbt, BigQuery, Tableau</small>
+          <a href="https://ritikk079.github.io/stock-priority/">Live page</a><a href="https://github.com/ritikk079/stock-priority">Code</a>
+        </div>
+      </li>
+      <li class="proj">
+        <img src="https://ritikk079.github.io/assets/forecast.webp" alt="Electricity demand forecast chart">
+        <div>
+          <h3>Power demand forecast</h3>
+          <p>2.97% average day-ahead error against 4.05% for the official SMARD forecast (365-day backtest; input data may differ).</p>
+          <small>Python, Chronos-2, LightGBM</small>
+          <a href="https://github.com/ritikk079/german-load-forecast">Code</a>
+        </div>
+      </li>
+      <li class="proj">
+        <img src="https://ritikk079.github.io/assets/ecommerce.webp" alt="E-commerce operations Power BI dashboard">
+        <div>
+          <h3>E-commerce operations</h3>
+          <p>Late orders (6.8% of delivered) were rated 2.27 against 4.29 out of 5. A correlation, found in SQL.</p>
+          <small>SQL, Power BI, DAX</small>
+          <a href="https://github.com/ritikk079/Ecommerce-operations-analytics">Code and dashboard</a>
+        </div>
+      </li>
+    </ul>
   </div>
 </section>
 
-<section class="cv" id="cv">
-  <div class="cv-in">
-    <h2>Ritik Kumar, Data Analyst</h2>
-    <p>I have an M.Sc. in Data Science and work part-time in a Berlin 3PL fulfilment centre. There I write the Metabase SQL that managers plan with: a weekly order forecast for daily headcount, and monthly productivity benchmarks for hiring and training.</p>
-    <div class="row">
-      <h3>Experience</h3>
-      <div>
-        <div class="item"><b>Inventory Management Associate (part-time) · HIVE Technologies GmbH</b><span>Oct 2024 – present · E-commerce fulfilment / 3PL, Berlin · 1,000+ returns a day, 230+ merchants, 1,000+ SKUs</span></div>
-        <div class="item"><b>Data Science Intern · Boom Panda</b><span>Mar 2024 – Aug 2024 · Remote. Cleaned and explored user, sales, ad campaign and partner data in Python and SQL; the team's reports supported partner selection and planning. Built and evaluated classification and regression models with Scikit-learn.</span></div>
-      </div>
-    </div>
-    <div class="row">
-      <h3>Education</h3>
-      <div>
-        <div class="item"><b>M.Sc. Data Science, Artificial Intelligence &amp; Digital Business</b><span>GISMA University of Applied Sciences, Potsdam · Apr 2024 – Apr 2025 · Thesis: EEG signal analysis with machine learning (Python, SHAP)</span></div>
-        <div class="item"><b>Bachelor of Engineering, Computer Engineering</b><span>NBN School of Engineering, Pune · Jul 2019 – Jun 2023</span></div>
-      </div>
-    </div>
-    <div class="row">
-      <h3>Skills</h3>
-      <div>
-        <ul class="chips job" aria-label="On the job"><li>SQL</li><li>Metabase</li><li>WMS</li><li>Data validation</li><li>Inventory reconciliation</li></ul>
-        <ul class="chips" aria-label="Projects and studies"><li>Power BI (DAX)</li><li>Tableau</li><li>Python (Pandas, NumPy, Scikit-learn, Matplotlib)</li><li>dbt</li><li>BigQuery</li><li>DuckDB</li><li>SQLite</li><li>ETL / data pipelines</li><li>Data modelling</li><li>Data visualisation</li><li>Machine learning</li><li>Time series forecasting</li><li>LightGBM</li><li>A/B test analysis</li><li>Gemini API</li><li>AI evaluation</li><li>Git</li><li>GitHub Actions</li><li>Excel</li><li>KPI reporting</li><li>Statistical analysis</li><li>APIs (basics)</li></ul>
-      </div>
-    </div>
-    <div class="row">
-      <h3>Languages &amp; availability</h3>
-      <div>
-        <div class="item"><b>English · fluent</b><span>German · A2 · Hindi · native</span></div>
-        <div class="item"><b>One month's notice</b><span>Based in Berlin, Germany</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="contact" id="contact">
-  <h2>Let's talk.</h2>
-  <p>I'm looking for data analyst roles and happy to talk by email.</p>
-  <a class="mail" href="mailto:ritikk079@gmail.com">ritikk079@gmail.com</a>
-  <div class="buttons"><a class="btn" href="https://linkedin.com/in/ritik-kumar-229857364">LinkedIn</a><a class="btn grey" href="https://github.com/ritikk079">GitHub</a></div>
+<section class="history light">
+  <h2>Experience and <em>study</em></h2>
+  <ol>
+    <li><time>Oct 2024 to now</time><div><h3>Inventory Management Associate</h3><p>HIVE Technologies GmbH, Berlin (part-time). Staffing forecasts, performance benchmarks, floor bottlenecks and Metabase reporting.</p></div></li>
+    <li><time>Apr 2024 to Apr 2025</time><div><h3>M.Sc. Data Science, AI &amp; Digital Business</h3><p>GISMA University of Applied Sciences, Potsdam. Thesis: EEG signal analysis with machine learning.</p></div></li>
+    <li><time>Mar to Aug 2024</time><div><h3>Data Science Intern</h3><p>Boom Panda, remote. Python and SQL on user, sales, ad campaign and partner data; classification and regression models.</p></div></li>
+    <li><time>Jul 2019 to Jun 2023</time><div><h3>B.E. Computer Engineering</h3><p>NBN School of Engineering, Pune.</p></div></li>
+  </ol>
 </section>
 </main>
-<footer>© 2026 Ritik Kumar · Berlin</footer>
-</div></div>
 
-<dialog id="d-db" aria-labelledby="h-db">
-  <button class="close" type="button" aria-label="Close">×</button>
-  <video src="assets/video/db.mp4" poster="assets/video/db.jpg" controls playsinline preload="none" aria-label="Will you make your connection?: 20 second video"></video>
-  <div class="body">
-    <h3 id="h-db">Will you make your connection?</h3>
-    <p>16,400,000 planned train arrivals at 100 large German stations, analysed in DuckDB. <b>23.5%</b> ran 6 or more minutes late; for long-distance trains it was <b>48.8%</b>.</p>
-    <p>The monthly results track Deutsche Bahn's own published figures with a correlation of 0.99.</p>
-    <p class="tags">Python · DuckDB · scikit-learn</p>
-    <div class="buttons"><a class="btn" href="https://ritikk079.github.io/db-delays/">Live page</a><a class="btn grey" href="https://github.com/ritikk079/db-delays">Code</a></div>
+<footer id="contact">
+  <h2>Let’s <em>talk</em></h2>
+  <p>Looking for data analyst roles. Berlin based, one month’s notice. English fluent, German A2, Hindi native.</p>
+  <div class="links">
+    <a class="btn" href="mailto:ritikk079@gmail.com">ritikk079@gmail.com</a>
+    <a class="btn ghost" href="https://linkedin.com/in/ritik-kumar-229857364">LinkedIn</a>
+    <a class="btn ghost" href="https://github.com/ritikk079">GitHub</a>
   </div>
-</dialog>
-<dialog id="d-tm" aria-labelledby="h-tm">
-  <button class="close" type="button" aria-label="Close">×</button>
-  <video src="assets/video/metrics.mp4" poster="assets/video/metrics.jpg" controls playsinline preload="none" aria-label="Trusted Metrics: 20 second video"></video>
-  <div class="body">
-    <h3 id="h-tm">An AI analyst that knows when to refuse</h3>
-    <p>Same 40 questions. Limited to 12 tested metrics it got <b>39 right</b>, mainly through correct refusals. Gemini writing its own SQL got <b>22</b> (one run).</p>
-    <p>Data quality checks on 360,129 real (obfuscated) Google Merchandise Store sessions block unreliable revenue figures. 14 automated tests in GitHub Actions, plus an A/B readout on a simulated effect.</p>
-    <p class="tags">Python · SQL · LLM · GitHub Actions</p>
-    <div class="buttons"><a class="btn" href="https://ritikk079.github.io/trusted-metrics/dashboard.html">Live dashboard</a><a class="btn grey" href="https://github.com/ritikk079/trusted-metrics">Code</a></div>
-  </div>
-</dialog>
-<dialog id="d-st" aria-labelledby="h-st">
-  <button class="close" type="button" aria-label="Close">×</button>
-  <video src="assets/video/stock.mp4" poster="assets/video/stock.jpg" controls playsinline preload="none" aria-label="Stock Priority: 20 second video"></video>
-  <div class="body">
-    <h3 id="h-st">4,706 products. Which come first?</h3>
-    <p>I classified 1.07 million invoice lines by value and demand stability (ABC-XYZ), once in pandas and once in dbt on BigQuery, with identical results.</p>
-    <p><b>110 products</b> have high value and steady demand. They are 2.3% of the range and make <b>14.7%</b> of sales, so they are first in line to count and restock.</p>
-    <p class="tags">pandas · dbt · BigQuery · Tableau</p>
-    <div class="buttons"><a class="btn" href="https://public.tableau.com/app/profile/ritik.kumar1567/viz/Stockpriority/Stockpriority">Tableau Public</a><a class="btn grey" href="https://ritikk079.github.io/stock-priority/">Live page</a><a class="btn grey" href="https://github.com/ritikk079/stock-priority">Code</a></div>
-  </div>
-</dialog>
-<dialog id="d-rf" aria-labelledby="h-rf">
-  <button class="close" type="button" aria-label="Close">×</button>
-  <video src="assets/video/returns.mp4" poster="assets/video/returns.jpg" controls playsinline preload="none" aria-label="Returns Flow: 20 second video"></video>
-  <div class="body">
-    <h3 id="h-rf">When can a return be sold again?</h3>
-    <p><b>All data is synthetic</b>, generated for this project. The slowest 10% of returns take <b>8.3 days or more</b>, and most of their wait is for inspection.</p>
-    <p>SQL data checks find all 150 errors planted in the data, and nothing else.</p>
-    <p class="tags">SQL · SQLite · Python</p>
-    <div class="buttons"><a class="btn" href="https://ritikk079.github.io/returns-flow/dashboard.html">Live dashboard</a><a class="btn grey" href="https://github.com/ritikk079/returns-flow">Code</a></div>
-  </div>
-</dialog>
-<dialog id="d-ec" aria-labelledby="h-ec">
-  <button class="close" type="button" aria-label="Close">×</button>
-  <img src="assets/ecommerce.webp" alt="E-commerce operations Power BI dashboard" loading="lazy">
-  <div class="body">
-    <h3 id="h-ec">Late delivery, low stars</h3>
-    <p>Late orders were <b>6.8%</b> of those delivered. Comparing deliveries and reviews in SQL, they were rated <b>2.27</b> on average, against <b>4.29</b> for orders on time (a correlation).</p>
-    <p>Power BI dashboard on about 100,000 orders, with 5 DAX measures checked against SQL.</p>
-    <p class="tags">SQL · Power BI · DAX</p>
-    <div class="buttons"><a class="btn" href="https://github.com/ritikk079/Ecommerce-operations-analytics">Code and dashboard</a></div>
-  </div>
-</dialog>
-<dialog id="d-lf" aria-labelledby="h-lf">
-  <button class="close" type="button" aria-label="Close">×</button>
-  <img src="assets/forecast.webp" alt="Chart of actual and forecast electricity demand in Germany" loading="lazy">
-  <div class="body">
-    <h3 id="h-lf">Tomorrow's power demand</h3>
-    <p>Over 365 days, Amazon's pretrained Chronos-2 with a holiday calendar missed by <b>2.97%</b> on average. LightGBM missed by <b>3.45%</b> and the official forecast on SMARD by <b>4.05%</b>.</p>
-    <p>On the 9 public holidays Chronos-2 did worse than both. The official forecast may also use different information, so this is not a like-for-like contest.</p>
-    <p class="tags">Python · Chronos-2 · LightGBM</p>
-    <div class="buttons"><a class="btn" href="https://github.com/ritikk079/german-load-forecast">Code</a></div>
-  </div>
-</dialog>
+  <small>Ritik Kumar, Berlin</small>
+</footer>
 
-<script src="assets/vendor/gsap.min.js"></script>
-<script src="assets/vendor/ScrollTrigger.min.js"></script>
-<script src="assets/vendor/ScrollSmoother.min.js"></script>
 <script>
-(function () {
-  var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return [].slice.call(document.querySelectorAll(s)); };
-  var root = document.documentElement;
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var fx = !reduce && window.gsap && window.ScrollTrigger && window.ScrollSmoother;
-  var fine = matchMedia('(pointer: fine)').matches;
-  var smoother = null;
+// hero: a moving field of data points. Move the pointer to lift it, click or tap to send a ripple.
+(() => {
+  const hero = document.querySelector('.hero'), cv = document.getElementById('wave');
+  const g = cv.getContext('2d'), btn = document.querySelector('.pause');
+  const COLS = 84, ROWS = 38;
+  let w = 0, h = 0, t = 0, last = 0, raf = 0, seen = true;
+  let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const aim = {x: 0, y: 0}, ptr = {x: 0, y: 0};
+  let ripples = [];
 
-  // Opening ident, once per visit, click to skip
-  var ident = $('#ident'), seen = false, wait = 0;
-  try { seen = sessionStorage.getItem('rk'); sessionStorage.setItem('rk', '1'); } catch (e) {}
-  if (!seen && !reduce && !location.hash) {
-    wait = 1.3;
-    ident.classList.add('play');
-    root.style.setProperty('--wait', '1300ms');
-    ident.addEventListener('click', function () { ident.classList.remove('play'); });
-  }
-
-  // Rotating role card
-  var roles = ['Data Analyst', 'SQL & Power BI', 'Python & dbt', 'M.Sc. Data Science'], role = $('#role'), r = 0;
-  if (!reduce) setInterval(function () {
-    role.classList.add('flip');
-    setTimeout(function () { role.textContent = roles[++r % roles.length]; role.classList.remove('flip'); }, 300);
-  }, 2400);
-
-  // Project details
-  $$('[data-open]').forEach(function (p) {
-    p.addEventListener('click', function () {
-      var d = document.getElementById(p.dataset.open), v = d.querySelector('video');
-      d.showModal(); if (smoother) smoother.paused(true);
-      if (v && p.hasAttribute('data-play')) { v.currentTime = 0; v.play().catch(function () {}); }
-    });
-  });
-  $$('dialog').forEach(function (d) {
-    d.querySelector('.close').addEventListener('click', function () { d.close(); });
-    d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
-    d.addEventListener('close', function () { var v = d.querySelector('video'); if (v) v.pause(); if (smoother) smoother.paused(false); });
-  });
-
-  // Doors
-  $$('.door').forEach(function (door) {
-    var way = door.parentNode;
-    function toggle() { door.setAttribute('aria-expanded', way.classList.toggle('open')); }
-    door.addEventListener('click', toggle);
-    way.querySelector('.room').addEventListener('click', toggle);
-  });
-
-  // Year counter
-  var year = $('#year'), events = $$('.event'), ticks = $$('.ticks i'), current = -1;
-  var digits = [0, 1, 2, 3].map(function () {
-    var d = document.createElement('span'); d.className = 'digit'; d.setAttribute('aria-hidden', 'true');
-    d.innerHTML = '<i>' + '0123456789'.split('').map(function (n) { return '<span>' + n + '</span>'; }).join('') + '</i>';
-    year.appendChild(d); return d.firstChild;
-  });
-  function showYear(n) {
-    if (n === current) return;
-    current = n;
-    var y = events[n].dataset.year;
-    year.setAttribute('aria-label', y);
-    digits.forEach(function (d, k) { d.style.transform = 'translateY(-' + y.charAt(k) + 'em)'; });
-    events.forEach(function (e, k) { e.classList.toggle('now', k === n); });
-    ticks.forEach(function (t, k) { t.classList.toggle('on', k <= n); });
-  }
-
-  var header = $('body > header');
-  function solid() { header.classList.toggle('solid', scrollY > 40); }
-  addEventListener('scroll', solid, { passive: true });
-  solid();
-
-  if (!fx) return; // everything above works without motion; the page is a plain, readable layout
-
-  root.classList.add('fx');
-  gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
-  smoother = ScrollSmoother.create({ wrapper: '#smooth-wrapper', content: '#smooth-content', smooth: 1.1, smoothTouch: false,
-    // a menu link focuses its section (tabindex -1); don't let the smoother re-centre it, which drops you mid-timeline
-    onFocusIn: function (self, e) { if (e.target.getAttribute('tabindex') === '-1') return false; }
-  });
-
-  $$('a[href^="#"]').forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      var id = a.getAttribute('href'), t = id === '#top' ? 0 : $(id);
-      if (t === null) return;
-      e.preventDefault();
-      // same as the thumbnails: scrollTo(.., true) can be ignored when leaving the pinned projects
-      gsap.to(smoother, { scrollTop: t ? smoother.offset(t, 'top top') : 0, duration: .9, ease: 'power2.inOut', overwrite: true });
-      if (t) { t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); }
-    });
-  });
-
-  // Hello: letters drop in, then the billboard sinks away as you leave
-  var h1 = $('h1'), text = h1.textContent;
-  h1.setAttribute('aria-label', text);
-  h1.innerHTML = text.split(' ').map(function (w) {
-    return '<span style="display:inline-block;white-space:nowrap">' + w.split('').map(function (c) { return '<span class="ch" aria-hidden="true">' + c + '</span>'; }).join('') + '</span>';
-  }).join(' ');
-  h1.style.animation = 'none';
-  gsap.from('h1 .ch', { yPercent: 110, rotation: 14, opacity: 0, duration: .9, ease: 'back.out(1.8)', stagger: .045, delay: wait });
-  gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } })
-    .to('.shot', { yPercent: 18, scale: 1.18, ease: 'none' }, 0)
-    .to('.hello', { y: -90, opacity: 0, ease: 'none' }, 0);
-
-  // Ribbons drift, and surge in the direction you scroll
-  var drifts = $$('.ribbon div div').map(function (el, i) {
-    return gsap.fromTo(el, { xPercent: i ? -50 : 0 }, { xPercent: i ? 0 : -50, duration: i ? 46 : 32, ease: 'none', repeat: -1 });
-  });
-  ScrollTrigger.create({
-    trigger: '.ribbon', start: 'top bottom', end: 'bottom top',
-    onToggle: function (self) { drifts.forEach(function (d) { d.paused(!self.isActive); }); },
-    onUpdate: function (self) {
-      var boost = 1 + Math.min(6, Math.abs(self.getVelocity()) / 220);
-      drifts.forEach(function (d) { gsap.to(d, { timeScale: boost, duration: .2, overwrite: true, onComplete: function () { gsap.to(d, { timeScale: 1, duration: 1.2 }); } }); });
+  function draw() {
+    ptr.x += (aim.x - ptr.x) * .12;
+    ptr.y += (aim.y - ptr.y) * .12;
+    hero.style.setProperty('--mx', ptr.x.toFixed(3));
+    hero.style.setProperty('--my', ptr.y.toFixed(3));
+    g.clearRect(0, 0, w, h);
+    ripples = ripples.filter(r => t - r.t < 2.2);
+    const px = (ptr.x + .5) * w, py = (ptr.y + .5) * h;
+    for (let j = 0; j < ROWS; j++) {
+      const near = j / (ROWS - 1);                 // 0 far, 1 close
+      const scale = .35 + near * near * 1.15;
+      for (let i = 0; i < COLS; i++) {
+        const u = i / (COLS - 1) - .5;
+        const x = w / 2 + u * w * 1.7 * scale;
+        if (x < -10 || x > w + 10) continue;
+        let y = h * .3 + near * near * h * .74;
+        let lift = Math.sin(u * 11 + t * 2.6 + j * .22) * 16 + Math.sin(u * 23 - t * 3.4 + j * .5) * 8;
+        const d = Math.hypot(x - px, y - py);
+        let glow = Math.max(0, 1 - d / 220);
+        lift += glow * glow * 90;
+        for (const r of ripples) {
+          const age = t - r.t, off = Math.hypot(x - r.x, y - r.y) - age * 620;
+          const k = Math.max(0, 1 - Math.abs(off) / 70) * (1 - age / 2.2);
+          lift += k * 60; glow = Math.max(glow, k);
+        }
+        y -= lift * scale;
+        const size = 1 + scale * 1.5 + glow * 2.5;
+        g.globalAlpha = Math.min(1, .16 + near * .5 + glow * .6);
+        g.fillStyle = glow > .25 ? '#e8f2ff' : '#7fb2ee';
+        g.fillRect(x - size / 2, y - size / 2, size, size);
+      }
     }
+    g.globalAlpha = 1;
+  }
+  function frame(now) {
+    t += Math.min(.05, (now - last) / 1000); last = now;
+    draw();
+    raf = requestAnimationFrame(frame);
+  }
+  function run() {
+    cancelAnimationFrame(raf);
+    if (!paused && seen) { last = performance.now(); raf = requestAnimationFrame(frame); }
+    btn.textContent = paused ? 'Play motion' : 'Pause motion';
+  }
+  function size() {
+    const d = Math.min(2, devicePixelRatio || 1);
+    w = hero.clientWidth; h = hero.clientHeight;
+    cv.width = w * d; cv.height = h * d;
+    g.setTransform(d, 0, 0, d, 0, 0);
+    draw();
+  }
+  const move = e => {
+    if (paused) return;
+    const b = hero.getBoundingClientRect();
+    aim.x = (e.clientX - b.left) / b.width - .5;
+    aim.y = (e.clientY - b.top) / b.height - .5;
+  };
+  hero.addEventListener('pointermove', move);
+  hero.addEventListener('pointerleave', () => { aim.x = aim.y = 0; });
+  hero.addEventListener('pointerdown', e => {
+    if (paused || e.target.closest('a,button')) return;
+    move(e);
+    const b = hero.getBoundingClientRect();
+    ripples.push({x: e.clientX - b.left, y: e.clientY - b.top, t});
+  });
+  btn.addEventListener('click', () => { paused = !paused; run(); });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(hero);
+  new ResizeObserver(size).observe(hero);
+  run();
+})();
+
+// stack chips
+document.querySelectorAll('.chips button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.chips button').forEach(o => o.setAttribute('aria-pressed', o === b));
+  document.getElementById('use').textContent = b.dataset.use;
+}));
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script>
+// two scroll effects; without GSAP or with reduced motion the page stays static and complete
+if (window.gsap) {
+  gsap.registerPlugin(ScrollTrigger);
+  const mm = gsap.matchMedia();
+
+  // 1. the intro sentence fills in as you read
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    const h = document.getElementById('statement');
+    const original = h.innerHTML;
+    const wrap = node => [...node.childNodes].forEach(n => {
+      if (n.nodeType !== 3) return wrap(n);
+      const f = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(w => {
+        if (!w.trim()) return f.append(w);
+        const s = document.createElement('span');
+        s.className = 'w'; s.textContent = w; f.append(s);
+      });
+      n.replaceWith(f);
+    });
+    wrap(h);
+    gsap.from(h.querySelectorAll('.w'), {opacity: .18, stagger: .1, ease: 'none',
+      scrollTrigger: {trigger: h, start: 'top 85%', end: 'bottom 45%', scrub: true}});
+    return () => { h.innerHTML = original; };
   });
 
-  function countUp(el) {
-    var end = parseFloat(el.dataset.count), dec = +el.dataset.dec, o = { v: 0 };
-    gsap.to(o, { v: end, duration: 1.3, ease: 'power3.out', onUpdate: function () { el.textContent = o.v.toFixed(dec) + el.dataset.suffix; } });
-  }
-
-  // Projects: scroll down, the screens glide sideways
-  var mm = gsap.matchMedia(), slides = $$('.slide'), thumbs = $$('.thumbs button');
-  mm.add('(min-width: 861px) and (min-height: 560px)', function () {
-    root.classList.add('wide');
-    var glide = gsap.to('.track', {
-      xPercent: -500 / 6, ease: 'none',
-      scrollTrigger: {
-        trigger: '.show', refreshPriority: 1, pin: true, start: 'top top', end: function () { return '+=' + innerWidth * 4.4; }, scrub: true, invalidateOnRefresh: true,
-        snap: { snapTo: 1 / 5, duration: { min: .25, max: .7 }, delay: .08, ease: 'power2.inOut' },
-        onUpdate: function (self) { var n = Math.round(self.progress * 5); thumbs.forEach(function (t, k) { t.classList.toggle('on', k === n); }); }
-      }
+  // 2. the project gallery turns in 3D
+  mm.add('(min-width: 901px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)', () => {
+    const work = document.querySelector('.work');
+    const cards = gsap.utils.toArray('.proj');
+    const last = cards.length - 1;
+    work.classList.add('is-3d');
+    const state = {at: 0};
+    const draw = () => cards.forEach((c, i) => {
+      const d = i - state.at, a = Math.abs(d);
+      c.style.transform = `translateX(${d * 74}%) translateZ(${-a * 320}px) rotateY(${-d * 30}deg)`;
+      c.style.opacity = Math.max(0, 1 - a * .34);
+      c.style.zIndex = 100 - Math.round(a * 10);
     });
-    thumbs[0].classList.add('on');
-    // drive the scroll position ourselves: smoother.scrollTo(.., true) ignored every second jump inside this pinned section
-    function goTo(n) { var st = glide.scrollTrigger; gsap.to(smoother, { scrollTop: st.start + (st.end - st.start) * n / 5, duration: .8, ease: 'power2.inOut', overwrite: true }); }
-    var jump = thumbs.map(function (t, n) { var f = function () { goTo(n); }; t.addEventListener('click', f); return f; });
-    var focus = slides.map(function (s, n) { var f = function (e) { if (e.target.matches(':focus-visible')) goTo(n); }; s.addEventListener('focusin', f); return f; });
-    slides.forEach(function (s, n) {
-      var screen = s.querySelector('.screen'), words = s.querySelector('.words');
-      if (n) {
-        var swing = { trigger: s, containerAnimation: glide, start: 'left right', end: 'left left', scrub: true };
-        gsap.fromTo(screen, { rotationY: -38, scale: .78 }, { rotationY: 0, scale: 1, ease: 'none', scrollTrigger: swing });
-        gsap.fromTo(words, { x: 160, opacity: 0 }, { x: 0, opacity: 1, ease: 'none', scrollTrigger: Object.assign({}, swing) });
-        ScrollTrigger.create({ trigger: s, containerAnimation: glide, start: 'left 55%', once: true, onEnter: function () { countUp(s.querySelector('.stat')); } });
-      } else {
-        gsap.from(screen, { rotationY: -30, y: 90, opacity: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: '.show', start: 'top 60%' } });
-        ScrollTrigger.create({ trigger: '.show', start: 'top 60%', once: true, onEnter: function () { countUp(s.querySelector('.stat')); } });
-      }
-    });
-    return function () {
-      root.classList.remove('wide');
-      thumbs.forEach(function (t, n) { t.removeEventListener('click', jump[n]); });
-      slides.forEach(function (s, n) { s.removeEventListener('focusin', focus[n]); });
+    draw();
+    const tween = gsap.to(state, {at: last, ease: 'none', onUpdate: draw,
+      scrollTrigger: {trigger: work, start: 'top top', end: 'bottom bottom', scrub: .6}});
+    const onFocus = e => {
+      const i = cards.indexOf(e.target.closest('.proj'));
+      const st = tween.scrollTrigger;
+      if (i > -1) scrollTo({top: st.start + (st.end - st.start) * i / last});
+    };
+    work.addEventListener('focusin', onFocus);
+    return () => {
+      work.classList.remove('is-3d');
+      work.removeEventListener('focusin', onFocus);
+      cards.forEach(c => c.removeAttribute('style'));
     };
   });
-  mm.add('(max-width: 860px), (max-height: 559px)', function () {
-    slides.forEach(function (s) {
-      gsap.from(s.querySelector('.screen'), { y: 70, rotation: -3, opacity: 0, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: s, start: 'top 80%' } });
-      ScrollTrigger.create({ trigger: s, start: 'top 75%', once: true, onEnter: function () { countUp(s.querySelector('.stat')); } });
-    });
-  });
-
-  // Headings slide up; the day-job numbers count
-  $$('.band h2, .band .sub').forEach(function (el) { gsap.from(el, { y: 60, opacity: 0, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' } }); });
-  $$('.facts b').forEach(function (b) {
-    var text = b.textContent, end = parseFloat(text.replace(/[^\d.]/g, '')), o = { v: 0 };
-    gsap.to(o, { v: end, duration: 1.4, ease: 'power3.out', scrollTrigger: { trigger: '.facts', start: 'top 85%' },
-      onUpdate: function () { b.textContent = text.replace(/[\d,]+/, Math.round(o.v).toLocaleString('en-US')); } });
-  });
-
-  // Doors rise out of the floor, then the first one creaks open a little to invite a click
-  gsap.from('.doorway', {
-    y: 160, opacity: 0, duration: 1, ease: 'back.out(1.4)', stagger: .14,
-    scrollTrigger: { trigger: '.doors', start: 'top 82%' },
-    onComplete: function () {
-      var first = $('.doorway');
-      if (first.classList.contains('open')) return;
-      var room = first.querySelector('.room'), door = first.querySelector('.door');
-      gsap.set(room, { visibility: 'visible' });
-      gsap.fromTo(door, { rotationY: 0, transition: 'none' }, { rotationY: -34, duration: .55, yoyo: true, repeat: 1, repeatDelay: .25, ease: 'power2.inOut', onComplete: function () { gsap.set([door, room], { clearProps: 'all' }); door.style.setProperty('--c', '#8e1f2f'); } });
-    }
-  });
-
-  // Back in time: the section holds still while the years roll
-  ScrollTrigger.create({
-    trigger: '#time', pin: '.time .stage', start: 'top top', end: function () { return '+=' + innerHeight * 3.6; },
-    onUpdate: function (self) { showYear(Math.min(events.length - 1, Math.floor(self.progress * events.length))); }
-  });
-  showYear(0);
-
-  gsap.from('.contact h2, .contact p, .contact .mail, .contact .buttons', { y: 80, opacity: 0, scale: .9, duration: .9, ease: 'back.out(1.5)', stagger: .1, scrollTrigger: { trigger: '.contact', start: 'top 75%' } });
-
-  // Buttons lean toward the pointer, and the photo follows it slightly
-  if (fine) {
-    $$('.hero .btn, .contact .btn').forEach(function (b) {
-      b.style.transition = 'background-color .2s';
-      var x = gsap.quickTo(b, 'x', { duration: .35, ease: 'power3' }), y = gsap.quickTo(b, 'y', { duration: .35, ease: 'power3' });
-      b.addEventListener('pointermove', function (e) { var r = b.getBoundingClientRect(); x((e.clientX - r.left - r.width / 2) * .35); y((e.clientY - r.top - r.height / 2) * .45); });
-      b.addEventListener('pointerleave', function () { x(0); y(0); });
-    });
-    var img = $('.shot'), hx = gsap.quickTo(img, 'x', { duration: .9, ease: 'power3' });
-    $('.hero').addEventListener('pointermove', function (e) { hx((e.clientX / innerWidth - .5) * -28); });
-  }
-
-  addEventListener('load', function () {
-    ScrollTrigger.refresh();
-    if (location.hash && $(location.hash)) smoother.scrollTo($(location.hash), false, 'top top');
-  });
-})();
+}
 </script>
 </body>
 </html>
