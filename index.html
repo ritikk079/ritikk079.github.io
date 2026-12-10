@@ -125,7 +125,7 @@ h1{font-size:clamp(3.4rem,8.4vw,6rem)}
 .proj a{margin-right:18px;font-weight:600;font-size:.9rem}
 .work.is-3d{height:420vh}
 .is-3d .stage{position:sticky;top:0;height:100svh;overflow:hidden}
-.is-3d .deck{display:block;position:relative;flex:1;perspective:1400px;transform-style:preserve-3d}
+.is-3d .deck{display:block;position:relative;flex:1;perspective:1400px}
 .is-3d .proj{position:absolute;left:50%;top:0;width:min(520px,44vw,calc((100svh - 200px)*.98));margin-left:calc(min(520px,44vw,calc((100svh - 200px)*.98))/-2)}
 
 .cv-link{padding:8px 16px;border:1px solid #ffffff66;border-radius:99px}
@@ -507,7 +507,7 @@ if (window.gsap) {
     const onFocus = e => {
       const i = cards.indexOf(e.target.closest('.proj'));
       const st = tween.scrollTrigger;
-      if (i > -1) scrollTo({top: st.start + (st.end - st.start) * i / last});
+      if (i > -1 && e.target.matches(':focus-visible')) scrollTo({top: st.start + (st.end - st.start) * i / last});
     };
     work.addEventListener('focusin', onFocus);
     return () => {
