@@ -243,6 +243,7 @@
   .fact b { color: var(--acc); }
 
   /* Marquee bands */
+  .bands { overflow-x: clip; }
   .band { position: relative; z-index: 3; transform: rotate(-2.5deg); margin: -40px -20px 0; background: var(--acc); color: #1a1033; overflow: hidden; padding: 16px 0; box-shadow: 0 20px 60px -20px rgba(0, 0, 0, .5); transition: background 1s; }
   .band + .band { transform: rotate(1.5deg); margin-top: -26px; background: #ff4fd8; }
   .band div { display: flex; gap: 34px; width: max-content; font: 800 clamp(22px, 3.2vw, 40px) var(--sans); letter-spacing: -.5px; text-transform: uppercase; animation: marquee 32s linear infinite; }
@@ -302,7 +303,6 @@
     .stars-row { grid-template-columns: 64px 1fr 52px; gap: 10px; }
     .stars-row b { font-size: 22px; }
     .stars-box, .race { padding: 22px; }
-    .top nav .pill:not(.solid) { display: none; }
     header.top { padding: 14px 18px; }
     .links { margin-top: 16px; }
   }
@@ -338,7 +338,7 @@
 
 <main>
 
-<section class="scene" id="intro" data-bg="#2a1065" data-acc="#7cf5e2" style="--len: 150vh">
+<section class="scene" id="intro" data-bg="#2a1065" data-acc="#7cf5e2" style="--len: 130vh">
   <div class="stage">
     <div class="frames">
       <div class="frame intro live" data-out="0.8">
@@ -355,10 +355,12 @@
   </div>
 </section>
 
+<div class="bands">
 <div class="band" aria-hidden="true"><div><span>SQL</span><span>Power BI</span><span>Python</span><span>dbt</span><span>BigQuery</span><span>Tableau</span><span>DuckDB</span><span>Metabase</span><span>DAX</span><span>Scikit-learn</span><span>A/B tests</span><span>GitHub Actions</span><span>SQL</span><span>Power BI</span><span>Python</span><span>dbt</span><span>BigQuery</span><span>Tableau</span><span>DuckDB</span><span>Metabase</span><span>DAX</span><span>Scikit-learn</span><span>A/B tests</span><span>GitHub Actions</span></div></div>
 <div class="band" aria-hidden="true"><div><span>16.4M arrivals</span><span>39 / 40</span><span>14.7% of sales</span><span>~95% forecast</span><span>1,000+ returns a day</span><span>2.27 vs 4.29</span><span>16.4M arrivals</span><span>39 / 40</span><span>14.7% of sales</span><span>~95% forecast</span><span>1,000+ returns a day</span><span>2.27 vs 4.29</span></div></div>
+</div>
 
-<section class="scene" id="hive" data-bg="#8f2d0e" data-acc="#ffd36e" style="--len: 460vh">
+<section class="scene" id="hive" data-bg="#8f2d0e" data-acc="#ffd36e" style="--len: 300vh">
   <div class="stage">
     <div class="frames">
       <div class="frame" data-in="0.02" data-out="0.30">
@@ -382,10 +384,10 @@
             <p class="say">Inventory Management Associate (part-time) at <strong>HIVE Technologies GmbH</strong>, Oct 2024 – present.</p>
           </div>
           <div class="duties">
-            <button type="button" class="duty flip" data-in="0.66" aria-label="Staffing forecast: show details"><span class="flip-in"><span class="face front glass"><i>01</i><b>Staffing forecast</b><small>tap to flip ↻</small></span><span class="face back glass"><b>Staffing forecast</b><span>Weekly order forecasts from past order data. Managers use them to spread the week's orders across days, with aging orders before noon and problem orders first.</span></span></span></button>
-            <button type="button" class="duty flip" data-in="0.71" aria-label="Performance benchmarks: show details"><span class="flip-in"><span class="face front glass"><i>02</i><b>Performance benchmarks</b><small>tap to flip ↻</small></span><span class="face back glass"><b>Performance benchmarks</b><span>Monthly items picked or packed per hour, per department and merchant, from the top 5 workers' average with outliers removed. Used for hiring, probation and training.</span></span></span></button>
-            <button type="button" class="duty flip" data-in="0.76" aria-label="Floor bottlenecks: show details"><span class="flip-in"><span class="face front glass"><i>03</i><b>Floor bottlenecks</b><small>tap to flip ↻</small></span><span class="face back glass"><b>Floor bottlenecks</b><span>Delays between inbound, inventory, returns, B2B, sorting and reshuffling.</span></span></span></button>
-            <button type="button" class="duty flip" data-in="0.81" aria-label="Metabase reporting: show details"><span class="flip-in"><span class="face front glass"><i>04</i><b>Metabase reporting</b><small>tap to flip ↻</small></span><span class="face back glass"><b>Metabase reporting</b><span>SQL queries for team leads, operations managers and customer service.</span></span></span></button>
+            <button type="button" class="duty flip" data-in="0.66"><span class="flip-in"><span class="face front glass"><i>01</i><b>Staffing forecast</b><small aria-hidden="true">tap to flip ↻</small></span><span class="face back glass"><b aria-hidden="true">Staffing forecast</b><span>Weekly order forecasts from past order data. Managers use them to spread the week's orders across days, with aging orders before noon and problem orders first.</span></span></span></button>
+            <button type="button" class="duty flip" data-in="0.71"><span class="flip-in"><span class="face front glass"><i>02</i><b>Performance benchmarks</b><small aria-hidden="true">tap to flip ↻</small></span><span class="face back glass"><b aria-hidden="true">Performance benchmarks</b><span>Monthly items picked or packed per hour, per department and merchant, from the top 5 workers' average with outliers removed. Used for hiring, probation and training.</span></span></span></button>
+            <button type="button" class="duty flip" data-in="0.76"><span class="flip-in"><span class="face front glass"><i>03</i><b>Floor bottlenecks</b><small aria-hidden="true">tap to flip ↻</small></span><span class="face back glass"><b aria-hidden="true">Floor bottlenecks</b><span>Delays between inbound, inventory, returns, B2B, sorting and reshuffling.</span></span></span></button>
+            <button type="button" class="duty flip" data-in="0.81"><span class="flip-in"><span class="face front glass"><i>04</i><b>Metabase reporting</b><small aria-hidden="true">tap to flip ↻</small></span><span class="face back glass"><b aria-hidden="true">Metabase reporting</b><span>SQL queries for team leads, operations managers and customer service.</span></span></span></button>
           </div>
         </div>
       </div>
@@ -393,7 +395,7 @@
   </div>
 </section>
 
-<section class="scene" id="db" data-bg="#3a0d2e" data-acc="#5ef2d6" style="--len: 560vh">
+<section class="scene" id="db" data-bg="#3a0d2e" data-acc="#5ef2d6" style="--len: 360vh">
   <div class="stage">
     <div class="frames">
       <div class="frame" data-in="0.02" data-out="0.24">
@@ -439,7 +441,7 @@
   </div>
 </section>
 
-<section class="scene" id="tm" data-bg="#1b3196" data-acc="#7cf5e2" style="--len: 420vh">
+<section class="scene" id="tm" data-bg="#1b3196" data-acc="#7cf5e2" style="--len: 260vh">
   <div class="stage">
     <div class="frames">
       <div class="frame" data-in="0.02" data-out="0.58">
@@ -478,7 +480,7 @@
   </div>
 </section>
 
-<section class="scene" id="stock" data-bg="#064e3b" data-acc="#ffc857" style="--len: 440vh">
+<section class="scene" id="stock" data-bg="#064e3b" data-acc="#ffc857" style="--len: 280vh">
   <div class="stage">
     <div class="frames">
       <div class="frame" data-in="0.02" data-out="0.6">
@@ -506,7 +508,7 @@
   </div>
 </section>
 
-<section class="scene" id="ecom" data-bg="#7a1442" data-acc="#ffd36e" style="--len: 300vh">
+<section class="scene" id="ecom" data-bg="#7a1442" data-acc="#ffd36e" style="--len: 200vh">
   <div class="stage">
     <div class="frames">
       <div class="frame" data-in="0.02">
@@ -735,6 +737,16 @@
   }
   document.querySelectorAll('a[href^="#"]').forEach(bindJump);
 
+  // Keyboard focus on something that is not on screen yet: scroll the story to it
+  if (!reduce) document.addEventListener('focusin', function (e) {
+    var frame = e.target.closest('.scene .frame');
+    if (!frame || !e.target.matches(':focus-visible')) return;
+    var s = frame.closest('.scene'), part = e.target.closest('[data-in]'), p = sceneP(s);
+    var tin = part ? +part.dataset.in : 0, tout = frame.dataset.out ? +frame.dataset.out : 1;
+    if (p >= tin + (part ? .04 : 0) && p <= tout + .02) return;
+    scrollTo({ top: s.offsetTop + (s.offsetHeight - innerHeight) * (part ? Math.min(tin + .2, tout - .02) : 0), behavior: 'instant' });
+  });
+
   // Background particle field: drifting points that link up when close and light up near the pointer
   var fc = document.getElementById('field'), fx = fc.getContext('2d'), P = [], mouse = { x: -9999, y: -9999 };
   function sizeField() {
@@ -814,7 +826,7 @@
 
   // Flip cards
   document.querySelectorAll('.flip').forEach(function (f) {
-    f.addEventListener('click', function () { var on = f.classList.toggle('flipped'); f.setAttribute('aria-label', f.querySelector('.front b').textContent + (on ? ': hide details' : ': show details')); });
+    f.addEventListener('click', function () { f.classList.toggle('flipped'); });
   });
 
   // Station search on the heatmap
