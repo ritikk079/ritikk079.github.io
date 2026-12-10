@@ -531,14 +531,18 @@
 
   root.classList.add('fx');
   gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
-  smoother = ScrollSmoother.create({ wrapper: '#smooth-wrapper', content: '#smooth-content', smooth: 1.1, smoothTouch: false });
+  smoother = ScrollSmoother.create({ wrapper: '#smooth-wrapper', content: '#smooth-content', smooth: 1.1, smoothTouch: false,
+    // a menu link focuses its section (tabindex -1); don't let the smoother re-centre it, which drops you mid-timeline
+    onFocusIn: function (self, e) { if (e.target.getAttribute('tabindex') === '-1') return false; }
+  });
 
   $$('a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       var id = a.getAttribute('href'), t = id === '#top' ? 0 : $(id);
       if (t === null) return;
       e.preventDefault();
-      smoother.scrollTo(t, true, 'top top');
+      // same as the thumbnails: scrollTo(.., true) can be ignored when leaving the pinned projects
+      gsap.to(smoother, { scrollTop: t ? smoother.offset(t, 'top top') : 0, duration: .9, ease: 'power2.inOut', overwrite: true });
       if (t) { t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); }
     });
   });
