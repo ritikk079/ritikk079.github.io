@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ritik Kumar | Data Analyst</title>
+<meta name="description" content="Ritik Kumar, data analyst in Berlin. SQL, Power BI, Tableau, Python, dbt and BigQuery. Work experience, projects and contact.">
+<style>
+  :root {
+    --ink: #14284b;
+    --text: #2a2f3a;
+    --muted: #5d6675;
+    --line: #dde3ec;
+    --bg: #fbfaf7;
+    --card: #ffffff;
+    --accent: #0f8a79;
+    --accent-soft: #e6f4f1;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 17px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+
+  nav {
+    position: sticky; top: 0; z-index: 5;
+    background: rgba(251, 250, 247, .92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 56px; }
+  nav .brand { font-weight: 700; color: var(--ink); letter-spacing: .5px; }
+  nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; font-size: 15px; }
+  nav ul a { color: var(--muted); }
+  nav ul a:hover { color: var(--ink); text-decoration: none; }
+
+  header.wrap { padding-top: 72px; padding-bottom: 48px; }
+  .eyebrow { color: var(--accent); font-weight: 600; font-size: 15px; letter-spacing: 1.5px; text-transform: uppercase; margin: 0 0 10px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 52px; line-height: 1.1; color: var(--ink); margin: 0 0 18px; font-weight: 700; }
+  .lead { font-size: 19px; max-width: 720px; margin: 0 0 28px; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-block; padding: 10px 18px; border-radius: 8px;
+    border: 1px solid var(--ink); color: var(--ink); font-weight: 600; font-size: 15px;
+  }
+  .btn.primary { background: var(--ink); color: #fff; }
+  .btn:hover { text-decoration: none; opacity: .88; }
+  .where { color: var(--muted); font-size: 15px; margin-top: 18px; }
+
+  section { padding: 40px 0; border-top: 1px solid var(--line); }
+  h2 { font-family: Georgia, "Times New Roman", serif; color: var(--ink); font-size: 28px; margin: 0 0 24px; }
+
+  .job { margin-bottom: 32px; }
+  .job:last-child { margin-bottom: 0; }
+  .job-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; }
+  .job h3 { margin: 0; font-size: 19px; color: var(--ink); }
+  .dates { color: var(--muted); font-size: 15px; white-space: nowrap; }
+  .sub { color: var(--muted); font-size: 15px; margin: 2px 0 10px; }
+  ul.points { margin: 0; padding-left: 20px; }
+  ul.points li { margin-bottom: 6px; }
+
+  .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .project {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 22px; display: flex; flex-direction: column;
+  }
+  .stat { font-family: Georgia, serif; font-variant-numeric: lining-nums; font-size: 34px; color: var(--accent); font-weight: 700; line-height: 1; }
+  .stat-label { font-size: 14px; color: var(--muted); margin: 4px 0 14px; }
+  .project h3 { margin: 0 0 4px; font-size: 18px; color: var(--ink); }
+  .tools { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+  .project p { margin: 0 0 14px; font-size: 15.5px; }
+  .project .plinks { margin-top: auto; display: flex; gap: 16px; font-size: 15px; font-weight: 600; }
+
+  .skills { display: grid; grid-template-columns: 200px 1fr; gap: 14px 24px; }
+  .skills dt { font-weight: 600; color: var(--ink); }
+  .skills dd { margin: 0; }
+  .tag { display: inline-block; background: var(--accent-soft); color: #0b5e53; border-radius: 6px; padding: 2px 10px; margin: 0 6px 6px 0; font-size: 14.5px; }
+
+  .edu { margin-bottom: 18px; }
+  .edu h3 { margin: 0; font-size: 18px; color: var(--ink); }
+
+  footer { padding: 40px 0 56px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+  footer h2 { margin-bottom: 12px; }
+  footer p { margin: 0 0 18px; color: var(--text); }
+
+  @media (max-width: 720px) {
+    body { font-size: 16px; }
+    nav ul { display: none; }
+    header.wrap { padding-top: 44px; padding-bottom: 32px; }
+    h1 { font-size: 38px; }
+    .projects { grid-template-columns: 1fr; }
+    .skills { grid-template-columns: 1fr; gap: 4px; }
+    .skills dd { margin-bottom: 12px; }
+  }
+  @media print {
+    nav, .links { display: none; }
+    body { background: #fff; font-size: 12px; }
+    section { padding: 16px 0; }
+    .project { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <span class="brand">Ritik Kumar</span>
+    <ul>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+<header class="wrap">
+  <p class="eyebrow">Data Analyst · Operations &amp; E-Commerce</p>
+  <h1>Ritik Kumar</h1>
+  <p class="lead">I have an M.Sc. in Data Science and work part-time in a Berlin 3PL fulfilment centre. There I write the Metabase SQL that managers plan with: a weekly order forecast for daily headcount, and monthly productivity benchmarks for hiring and training. Outside work I build data projects with SQL, Python, dbt, BigQuery, Power BI and Tableau.</p>
+  <div class="links">
+    <a class="btn primary" href="mailto:ritikk079@gmail.com">Email me</a>
+    <a class="btn" href="https://linkedin.com/in/ritik-kumar-229857364">LinkedIn</a>
+    <a class="btn" href="https://github.com/ritikk079">GitHub</a>
+  </div>
+  <p class="where">Berlin, Germany · available with one month's notice</p>
+</header>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+
+    <div class="job">
+      <div class="job-head">
+        <h3>Inventory Management Associate (part-time) · HIVE Technologies GmbH</h3>
+        <span class="dates">Oct 2024 – present</span>
+      </div>
+      <p class="sub">E-commerce fulfilment / 3PL, Berlin · 1,000+ returns a day, 230+ merchants, 1,000+ SKUs</p>
+      <ul class="points">
+        <li><strong>Staffing forecast:</strong> I build weekly order forecasts in Metabase (SQL) from past order data and existing queries. They are about 95% accurate outside unannounced merchant campaigns. Area managers use them to set daily headcount and spread the week's orders across days, with aging orders before noon and problem orders first.</li>
+        <li><strong>Performance benchmarks:</strong> I calculate monthly benchmarks per department and merchant (items picked or packed per hour, given items per order) from the average of the top 5 workers, with outliers removed. They are used for hiring, probation and training.</li>
+        <li><strong>Floor bottlenecks:</strong> I work on delays between inbound, inventory, returns, B2B, sorting and reshuffling.</li>
+        <li><strong>Metabase reporting:</strong> I maintain Metabase SQL queries for team leads, operations managers and customer service.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <h3>Data Science Intern · Boom Panda</h3>
+        <span class="dates">Mar 2024 – Aug 2024</span>
+      </div>
+      <p class="sub">Remote · Python, SQL, EDA, machine learning</p>
+      <ul class="points">
+        <li>For six months I cleaned and explored user, sales, ad campaign and partner data in Python and SQL. The team's reports supported partner selection and planning. I also built and evaluated classification and regression models with Scikit-learn.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <div class="projects">
+
+      <article class="project">
+        <div class="stat">39 / 40</div>
+        <div class="stat-label">test questions right, vs. 22 for a model writing its own SQL (one run)</div>
+        <h3>Trusted Metrics: AI analyst with certified metrics</h3>
+        <p class="tools">Python · SQL · LLM · GitHub Actions</p>
+        <p>The AI may only answer through 12 tested metrics, so most of the gain comes from refusing questions it can't answer reliably. Data quality checks on 360,129 real (obfuscated) Google Merchandise Store sessions block unreliable revenue figures, backed by 14 automated tests and an A/B readout on a simulated effect.</p>
+        <div class="plinks">
+          <a href="https://ritikk079.github.io/trusted-metrics/dashboard.html">Live dashboard</a>
+          <a href="https://github.com/ritikk079/trusted-metrics">Code</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="stat">23.5%</div>
+        <div class="stat-label">of arrivals at 100 large stations ran 6+ minutes late (long distance: 48.8%)</div>
+        <h3>Deutsche Bahn arrival reliability</h3>
+        <p class="tools">Python · DuckDB · scikit-learn</p>
+        <p>I analysed 16.4 million planned arrivals in DuckDB. The monthly results track Deutsche Bahn's own published figures with a correlation of 0.99.</p>
+        <div class="plinks">
+          <a href="https://ritikk079.github.io/db-delays/">Live page</a>
+          <a href="https://github.com/ritikk079/db-delays">Code</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="stat">110 of 4,706</div>
+        <div class="stat-label">products bring 14.7% of sales and come first for counting and restocking</div>
+        <h3>Stock Priority: ABC-XYZ inventory classification</h3>
+        <p class="tools">dbt · BigQuery · pandas · Tableau</p>
+        <p>I classified 1.07 million invoice lines by value and demand stability, once in pandas and once in dbt on BigQuery, with identical results.</p>
+        <div class="plinks">
+          <a href="https://public.tableau.com/app/profile/ritik.kumar1567/viz/Stockpriority/Stockpriority">Tableau Public</a>
+          <a href="https://ritikk079.github.io/stock-priority/">Live page</a>
+          <a href="https://github.com/ritikk079/stock-priority">Code</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="stat">2.27 vs 4.29</div>
+        <div class="stat-label">average review (out of 5) for late vs. on-time orders, a correlation</div>
+        <h3>E-commerce operations analytics</h3>
+        <p class="tools">SQL · Power BI · DAX</p>
+        <p>Late orders were 6.8% of those delivered. I compared deliveries and reviews in SQL and built a Power BI dashboard on about 100,000 orders, with 5 DAX measures checked against SQL.</p>
+        <div class="plinks">
+          <a href="https://github.com/ritikk079/Ecommerce-operations-analytics">Code and dashboard</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>On the job</dt>
+      <dd><span class="tag">SQL</span><span class="tag">Metabase</span><span class="tag">WMS</span><span class="tag">Data validation</span><span class="tag">Inventory reconciliation</span></dd>
+      <dt>Projects &amp; studies</dt>
+      <dd><span class="tag">Power BI (DAX)</span><span class="tag">Tableau</span><span class="tag">Python (Pandas, NumPy, Scikit-learn, Matplotlib)</span><span class="tag">dbt</span><span class="tag">BigQuery</span><span class="tag">DuckDB</span><span class="tag">SQLite</span><span class="tag">ETL / data pipelines</span><span class="tag">Data modelling</span><span class="tag">Data visualisation</span><span class="tag">Machine learning</span><span class="tag">A/B test analysis</span><span class="tag">Gemini API</span><span class="tag">AI evaluation</span><span class="tag">Git</span><span class="tag">GitHub Actions</span></dd>
+      <dt>Other</dt>
+      <dd><span class="tag">Excel</span><span class="tag">KPI reporting</span><span class="tag">Statistical analysis</span><span class="tag">APIs (basics)</span></dd>
+      <dt>Languages</dt>
+      <dd>English: fluent · German: A2 · Hindi: native</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <h2>Education</h2>
+    <div class="edu">
+      <div class="job-head">
+        <h3>M.Sc. Data Science, Artificial Intelligence &amp; Digital Business</h3>
+        <span class="dates">Apr 2024 – Apr 2025</span>
+      </div>
+      <p class="sub">GISMA University of Applied Sciences, Potsdam · Thesis: EEG signal analysis with machine learning (Python, SHAP)</p>
+    </div>
+    <div class="edu">
+      <div class="job-head">
+        <h3>Bachelor of Engineering, Computer Engineering</h3>
+        <span class="dates">Jul 2019 – Jun 2023</span>
+      </div>
+      <p class="sub">NBN School of Engineering, Pune, India</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p>I'm looking for data analyst roles and happy to talk by email.</p>
+    <div class="links">
+      <a class="btn primary" href="mailto:ritikk079@gmail.com">ritikk079@gmail.com</a>
+      <a class="btn" href="https://linkedin.com/in/ritik-kumar-229857364">LinkedIn</a>
+      <a class="btn" href="https://github.com/ritikk079">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
