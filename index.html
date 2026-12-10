@@ -33,7 +33,7 @@ section{position:relative;padding:clamp(80px,12vh,150px) var(--pad)}
 
 nav{position:absolute;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:22px var(--pad);font-size:.9rem}
 nav .name{font:1.5rem var(--serif);text-decoration:none}
-nav ul{display:flex;gap:28px;list-style:none}
+nav ul{display:flex;align-items:center;gap:28px;list-style:none}
 nav ul a{text-decoration:none}
 nav ul a:hover{text-decoration:underline}
 
@@ -119,12 +119,22 @@ h1{font-size:clamp(3.4rem,8.4vw,6rem)}
 .is-3d .deck{display:block;position:relative;flex:1;perspective:1400px;transform-style:preserve-3d}
 .is-3d .proj{position:absolute;left:50%;top:0;width:min(520px,44vw,calc((100svh - 200px)*.98));margin-left:calc(min(520px,44vw,calc((100svh - 200px)*.98))/-2)}
 
+.cv-link{padding:8px 16px;border:1px solid #ffffff66;border-radius:99px}
+.cv-link:hover{background:#ffffff1a}
+.watch{padding:0;border:0;background:none;color:inherit;font:600 .9rem var(--sans);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+dialog{margin:auto;width:min(960px,94vw);padding:18px;border:1px solid #ffffff33;border-radius:14px;background:var(--navy);color:var(--cream)}
+dialog::backdrop{background:#080a17d9}
+dialog>div{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:12px}
+dialog h3{font-size:1.8rem}
+dialog video{display:block;width:100%;max-height:75svh;background:#000;border-radius:8px}
+
 /* history + contact */
 .history{display:grid;grid-template-columns:1fr 1.6fr;gap:60px;align-items:start}
 .history ol{list-style:none}
 .history li{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:26px 0;border-top:1px solid #171a2e26}
-.history time{font-size:.9rem;color:#4a4e66;font-variant-numeric:tabular-nums}
+.history .label,.history time{font-size:.9rem;color:#4a4e66;font-variant-numeric:tabular-nums}
 .history h3{font-size:1.7rem;margin-bottom:6px}
+.history p+h3{margin-top:18px}
 footer{padding:clamp(90px,16vh,180px) var(--pad) 40px;text-align:center;background:radial-gradient(90% 100% at 50% 0,#2a3670,var(--night) 70%)}
 footer p{margin:20px auto 32px;max-width:46ch;color:var(--mist)}
 footer .links{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
@@ -144,6 +154,7 @@ footer small{display:block;margin-top:80px;color:var(--mist)}
 }
 @media (max-width:560px){
   nav .name{font-size:1.2rem}
+  nav{flex-wrap:wrap;gap:12px;font-size:.85rem}
   .history li{grid-template-columns:1fr;gap:4px}
   .chips button{width:92px;height:92px;font-size:.8rem}
 }
@@ -161,6 +172,7 @@ footer small{display:block;margin-top:80px;color:var(--mist)}
     <li><a href="#about">About</a></li>
     <li><a href="#work">Work</a></li>
     <li><a href="#contact">Contact</a></li>
+    <li><a class="cv-link" href="#cv">Quick CV</a></li>
   </ul>
 </nav>
 
@@ -257,7 +269,7 @@ footer small{display:block;margin-top:80px;color:var(--mist)}
           <h3>Trusted Metrics</h3>
           <p>An AI analyst limited to 12 tested metrics scored 39 of 40, against 22 for a Gemini model writing its own SQL (one run).</p>
           <small>Python, SQL, LLM</small>
-          <a href="https://ritikk079.github.io/trusted-metrics/dashboard.html">Live dashboard</a><a href="https://github.com/ritikk079/trusted-metrics">Code</a>
+          <a href="https://ritikk079.github.io/trusted-metrics/dashboard.html">Live dashboard</a><a href="https://github.com/ritikk079/trusted-metrics">Code</a><button class="watch" type="button" data-video="https://ritikk079.github.io/assets/video/metrics" data-title="Trusted Metrics">Watch video</button>
         </div>
       </li>
       <li class="proj">
@@ -266,7 +278,7 @@ footer small{display:block;margin-top:80px;color:var(--mist)}
           <h3>Deutsche Bahn reliability</h3>
           <p>23.5% of arrivals at 100 large stations ran 6+ minutes late (long distance 48.8%).</p>
           <small>Python, DuckDB, scikit-learn</small>
-          <a href="https://ritikk079.github.io/db-delays/">Live page</a><a href="https://github.com/ritikk079/db-delays">Code</a>
+          <a href="https://ritikk079.github.io/db-delays/">Live page</a><a href="https://github.com/ritikk079/db-delays">Code</a><button class="watch" type="button" data-video="https://ritikk079.github.io/assets/video/db" data-title="Deutsche Bahn reliability">Watch video</button>
         </div>
       </li>
       <li class="proj">
@@ -275,7 +287,16 @@ footer small{display:block;margin-top:80px;color:var(--mist)}
           <h3>Stock Priority</h3>
           <p>110 of 4,706 products bring 14.7% of sales and are first in line to count and restock.</p>
           <small>dbt, BigQuery, Tableau</small>
-          <a href="https://ritikk079.github.io/stock-priority/">Live page</a><a href="https://github.com/ritikk079/stock-priority">Code</a>
+          <a href="https://ritikk079.github.io/stock-priority/">Live page</a><a href="https://github.com/ritikk079/stock-priority">Code</a><button class="watch" type="button" data-video="https://ritikk079.github.io/assets/video/stock" data-title="Stock Priority">Watch video</button>
+        </div>
+      </li>
+      <li class="proj">
+        <img src="https://ritikk079.github.io/assets/returns.webp" alt="Returns Flow dashboard">
+        <div>
+          <h3>Returns Flow</h3>
+          <p>How long until a return can be sold again? 12,000 synthetic returns traced in SQL, with a median of 3.6 days to restock or write-off.</p>
+          <small>SQL, SQLite, Python (synthetic data)</small>
+          <a href="https://ritikk079.github.io/returns-flow/dashboard.html">Live dashboard</a><a href="https://github.com/ritikk079/returns-flow">Code</a><button class="watch" type="button" data-video="https://ritikk079.github.io/assets/video/returns" data-title="Returns Flow">Watch video</button>
         </div>
       </li>
       <li class="proj">
@@ -300,13 +321,15 @@ footer small{display:block;margin-top:80px;color:var(--mist)}
   </div>
 </section>
 
-<section class="history light">
-  <h2>Experience and <em>study</em></h2>
+<section class="history light" id="cv">
+  <h2>Quick <em>CV</em></h2>
   <ol>
     <li><time>Oct 2024 to now</time><div><h3>Inventory Management Associate</h3><p>HIVE Technologies GmbH, Berlin (part-time). Staffing forecasts, performance benchmarks, floor bottlenecks and Metabase reporting.</p></div></li>
     <li><time>Apr 2024 to Apr 2025</time><div><h3>M.Sc. Data Science, AI &amp; Digital Business</h3><p>GISMA University of Applied Sciences, Potsdam. Thesis: EEG signal analysis with machine learning.</p></div></li>
     <li><time>Mar to Aug 2024</time><div><h3>Data Science Intern</h3><p>Boom Panda, remote. Python and SQL on user, sales, ad campaign and partner data; classification and regression models.</p></div></li>
     <li><time>Jul 2019 to Jun 2023</time><div><h3>B.E. Computer Engineering</h3><p>NBN School of Engineering, Pune.</p></div></li>
+    <li><span class="label">Skills</span><div><h3>On the job</h3><p>SQL, Metabase, WMS, data validation, inventory reconciliation.</p><h3>Projects, internship and studies</h3><p>Power BI (DAX), Tableau, Python (Pandas, NumPy, Scikit-learn, Matplotlib), dbt, BigQuery, DuckDB, SQLite, ETL and data pipelines, data modelling, data visualisation, machine learning, time series forecasting, LightGBM, A/B test analysis, Gemini API, AI evaluation, Git, GitHub Actions, Excel, KPI reporting, statistical analysis, APIs (basics).</p></div></li>
+    <li><span class="label">Languages</span><div><h3>English fluent, German A2, Hindi native</h3><p>Based in Berlin, one month’s notice.</p></div></li>
   </ol>
 </section>
 </main>
@@ -321,6 +344,11 @@ footer small{display:block;margin-top:80px;color:var(--mist)}
   </div>
   <small>Ritik Kumar, Berlin</small>
 </footer>
+
+<dialog id="player" aria-labelledby="player-title">
+  <div><h3 id="player-title"></h3><form method="dialog"><button class="watch">Close</button></form></div>
+  <video controls playsinline preload="none"></video>
+</dialog>
 
 <script>
 // hero: a moving field of data points. Move the pointer to lift it, click or tap to send a ripple.
@@ -404,6 +432,18 @@ footer small{display:block;margin-top:80px;color:var(--mist)}
   run();
 })();
 
+// project videos
+const player = document.getElementById('player'), clip = player.querySelector('video');
+document.querySelectorAll('[data-video]').forEach(b => b.addEventListener('click', () => {
+  clip.poster = b.dataset.video + '.jpg';
+  clip.src = b.dataset.video + '.mp4';
+  document.getElementById('player-title').textContent = b.dataset.title;
+  player.showModal();
+  clip.play().catch(() => {});
+}));
+player.addEventListener('close', () => clip.pause());
+player.addEventListener('click', e => { if (e.target === player) player.close(); });
+
 // stack chips
 document.querySelectorAll('.chips button').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('.chips button').forEach(o => o.setAttribute('aria-pressed', o === b));
@@ -450,6 +490,7 @@ if (window.gsap) {
       c.style.transform = `translateX(${d * 74}%) translateZ(${-a * 320}px) rotateY(${-d * 30}deg)`;
       c.style.opacity = Math.max(0, 1 - a * .34);
       c.style.zIndex = 100 - Math.round(a * 10);
+      c.style.pointerEvents = a > 2.5 ? 'none' : '';
     });
     draw();
     const tween = gsap.to(state, {at: last, ease: 'none', onUpdate: draw,
